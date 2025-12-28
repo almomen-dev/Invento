@@ -14,6 +14,7 @@
         public bool IsActive { get; set; }
         public User Users { get; set; }
         public Department Department { get; set; }
+        public Designation Designation { get; set; }
 
     }
 }
