@@ -12,5 +12,6 @@
         public string Address { get; set; }
         public DateTime JoinDate { get; set; }
         public bool IsActive { get; set; }
+        public User Users { get; set; }
     }
 }
