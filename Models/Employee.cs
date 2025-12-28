@@ -10,5 +10,7 @@
         public string Email { get; set; }
         public DateTime DateofBirth { get; set; }
         public string Address { get; set; }
+        public DateTime JoinDate { get; set; }
+        public bool IsActive { get; set; }
     }
 }
