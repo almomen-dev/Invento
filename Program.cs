@@ -30,6 +30,7 @@ namespace inventory_management_system
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
 
+
             app.Run();
         }
     }
