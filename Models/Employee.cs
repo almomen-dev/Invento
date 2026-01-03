@@ -12,8 +12,11 @@
         public string Address { get; set; }
         public DateTime JoinDate { get; set; }
         public bool IsActive { get; set; }
-        public User Users { get; set; }
+        public User? Users { get; set; }
+        public int UserId { get; set; }
         public Department Department { get; set; }
+        public int DepartmentId { get; set; }
+
         public Designation Designation { get; set; }
 
     }

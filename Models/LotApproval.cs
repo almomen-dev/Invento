@@ -2,7 +2,7 @@
 {
     public class LotApproval
     {
-        public int LotApproval_Id { get; set; }
+        public int Id { get; set; }
         public Lots Lot_Id { get; set; }
         public DateTime Approval_Date { get; set; }
         public Employee Approver_Id { get; set; }

@@ -1,6 +1,6 @@
 ﻿namespace inventory_management_system.Models
 {
-    public class Designation
+    public class Designation : Auditable
     {
         public int Id { get; set; }
         public string Title { get; set; }
