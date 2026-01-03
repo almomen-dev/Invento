@@ -1,6 +1,6 @@
 ﻿namespace inventory_management_system.Models
 {
-    public class Employee
+    public class Employee: Auditable
     {
         public int Id { get; set; }
 

@@ -1,9 +1,9 @@
 ﻿namespace inventory_management_system.Models
 {
-    public class ProductCategories
+    public class ProductCategories: Auditable
     {
-        public int Category_Id { get; set; }
-        public string Category_Name { get; set; }
-        public string Category_Description { get; set; }
+        public int Id { get; set; }
+        public string CategoryName { get; set; }
+        public string CategoryDescription { get; set; }
     }
 }

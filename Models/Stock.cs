@@ -1,9 +1,10 @@
 ﻿namespace inventory_management_system.Models
 {
-    public class Stock
+    public class Stock: Auditable
     {
-        public int Stock_Id { get; set; }
-        public Products Product_Id { get; set; }
+        public int Id { get; set; }
+        public Products Product { get; set; }
+        public int ProductId { get; set; }
         public int Quantity { get; set; }
     }
 }
