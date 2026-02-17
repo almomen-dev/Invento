@@ -8,6 +8,11 @@ namespace inventory_management_system.Controllers
         {
             return View();
         }
-      
+
+        public IActionResult Profile()
+        {
+            return View();
+        }
+
     }
 }

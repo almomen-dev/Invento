@@ -7,4 +7,9 @@
     <RootNamespace>inventory_management_system</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Views\Account\" />
+    <Folder Include="Views\Product\" />
+  </ItemGroup>
+
 </Project>
