@@ -9,7 +9,6 @@
 
   <ItemGroup>
     <Folder Include="Views\Account\" />
-    <Folder Include="Views\Product\" />
   </ItemGroup>
 
   <ItemGroup>

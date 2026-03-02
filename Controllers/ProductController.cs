@@ -1,6 +1,8 @@
 ﻿using inventory_management_system.Data;
 using inventory_management_system.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Linq;
 
 namespace inventory_management_system.Controllers
 {
@@ -14,7 +16,9 @@ namespace inventory_management_system.Controllers
         }
         public IActionResult Index()
         {
-            var products = _db.Products.ToList();
+            var products = _db.Products
+                           .Include(p => p.Category)
+                           .ToList();
             return View(products);
         }
 
