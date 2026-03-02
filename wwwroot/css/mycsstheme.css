@@ -13949,6 +13949,7 @@ img {
 @media (max-width: 767px) {
     .about-text h3 {
         font-size: 35px;
+        
      
     }
 }
@@ -14059,3 +14060,5 @@ mark {
 .dark-color {
     color: #20247b;
 }
+
+

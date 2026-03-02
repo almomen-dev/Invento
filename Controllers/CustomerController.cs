@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using inventory_management_system.Models;
 
 namespace inventory_management_system.Controllers
 {
@@ -11,8 +12,17 @@ namespace inventory_management_system.Controllers
 
         public IActionResult Profile()
         {
-            return View();
+            Employee employee = Getemployee();
+            return View(employee);
         }
 
+        private Employee Getemployee() => new Employee
+        {
+            Id = 1,
+            FullName = "Al Momen",
+            Gender = "Male",
+            Email = "almomen.dev@gmail.com",
+           
+        };
     }
 }

@@ -1,46 +1,48 @@
-﻿<section class="section about-section " id="about">
+﻿@model inventory_management_system.Models.Employee
+
+<section class="section about-section " id="about">
     <div class="container">
         <div class="row align-items-center flex-row-reverse">
             <div class="col-lg-6">
                 <div class="about-text go-to">
                     <h3 class="text-white">About Me</h3>
-                    <h6 class="theme-color lead">A Lead UX &amp; UI designer based in Canada</h6>
-                    <p>I design and develop services for customers of all sizes, specializing in creating stylish, modern websites, web services and online stores. My passion is to design digital user experiences through the bold interface and meaningful interactions.</p>
+                    <h6 class="theme-color lead">A Lead Software Engineer based in Canada</h6>
+                    <p>I design and build scalable software solutions, focusing on clean architecture, reliable performance, and meaningful user experiences.</p>
                     <div class="row about-list">
                         <div class="col-md-6">
                             <div class="media">
-                                <label>Birthday</label>
-                                <p>4th april 1998</p>
+                                <label>Name</label>
+                                <p>@Model.FullName</p>
                             </div>
                             <div class="media">
                                 <label>Age</label>
                                 <p>22 Yr</p>
                             </div>
                             <div class="media">
-                                <label>Residence</label>
-                                <p>Canada</p>
+                                <label>Gender</label>
+                                <p>@Model.Gender</p>
                             </div>
                             <div class="media">
                                 <label>Address</label>
-                                <p>California, USA</p>
+                                <p>Dhaka, Bangladesh</p>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="media">
                                 <label>E-mail</label>
-                                <p>info@domain.com</p>
+                                <p>@Model.Email</p>
                             </div>
                             <div class="media">
                                 <label>Phone</label>
                                 <p>820-885-3321</p>
                             </div>
                             <div class="media">
-                                <label>Skype</label>
-                                <p>skype.0404</p>
+                                <label>Department</label>
+                                <p>IT Department</p>
                             </div>
                             <div class="media">
-                                <label>Freelance</label>
-                                <p>Available</p>
+                                <label>Designation</label>
+                                <p>Admin</p>
                             </div>
                         </div>
                     </div>
@@ -75,7 +77,7 @@
                 <div class="col-6 col-lg-3">
                     <div class="count-data text-center">
                         <h6 class="count h2" data-to="190" data-speed="190">190</h6>
-                        <p class="m-0px text-dark/">Telephonic Talk</p>
+                        <p class="m-0px text-dark">Telephonic Talk</p>
                     </div>
                 </div>
             </div>

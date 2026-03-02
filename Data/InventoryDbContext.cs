@@ -1,0 +1,15 @@
+﻿using inventory_management_system.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace inventory_management_system.Data
+{
+    public class InventoryDbContext: DbContext
+    {
+        public InventoryDbContext(DbContextOptions<InventoryDbContext> options) : base(options)
+        {
+        }
+        public DbSet<Products> Products { get; set; }
+
+       
+    }
+}

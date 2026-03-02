@@ -1,3 +1,6 @@
+using inventory_management_system.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace inventory_management_system
 {
     public class Program
@@ -8,6 +11,9 @@ namespace inventory_management_system
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<InventoryDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             var app = builder.Build();
 
