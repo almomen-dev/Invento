@@ -1,11 +1,11 @@
 ﻿namespace inventory_management_system.Models
 {
-    public class LotDetails: Auditable
+    public class LotDetail: Auditable
     {
         public int Id { get; set; }
-        public Lots? Lot { get; set; }
+        public Lot? Lot { get; set; }
         public int LotId { get; set; }
-        public Products? Product { get; set; }
+        public Product? Product { get; set; }
         public int ProductId { get; set; }
         public int Quantity { get; set; }
         public decimal Unit_Price { get; set; }

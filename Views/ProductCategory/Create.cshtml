@@ -1,0 +1,19 @@
+﻿@model ProductCategory
+
+<h1>Create Product Category</h1>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="CategoryName" class="form-label">Category Name</label>
+        <input asp-for="CategoryName" class="form-control" placeholder="Enter category name" />
+        <span asp-validation-for="CategoryName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CategoryDescription" class="form-label">Category Description</label>
+        <textarea asp-for="CategoryDescription" class="form-control" placeholder="Enter description"></textarea>
+        <span asp-validation-for="CategoryDescription" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+</form>

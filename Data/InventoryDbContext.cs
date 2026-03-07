@@ -8,7 +8,7 @@ namespace inventory_management_system.Data
         public InventoryDbContext(DbContextOptions<InventoryDbContext> options) : base(options)
         {
         }
-        public DbSet<Products> Products { get; set; }
+        public DbSet<ProductCategory> Categories { get; set; }
 
        
     }

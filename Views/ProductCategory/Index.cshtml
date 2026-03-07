@@ -1,0 +1,26 @@
+﻿@model IEnumerable<ProductCategory>
+
+<h1>Products List</h1>
+<a asp-action="Create" class="btn btn-primary">Create Product Category</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>CategoryName</th>
+            
+            <th>CategoryDescription</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.CategoryName</td>
+                <td>@item.CategoryDescription</td>
+                
+            </tr>
+        }
+    </tbody>
+</table>

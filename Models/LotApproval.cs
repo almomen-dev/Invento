@@ -3,7 +3,7 @@
     public class LotApproval: Auditable
     {
         public int Id { get; set; }
-        public Lots Lot { get; set; }
+        public Lot Lot { get; set; }
         public int LotId { get; set; }
         public DateTime ApprovalDate { get; set; }
         public Employee Approver { get; set; }

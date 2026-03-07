@@ -10,40 +10,40 @@ namespace inventory_management_system.Controllers
     {
         private readonly InventoryDbContext _db;
 
-        public ProductController(InventoryDbContext db)
-        {
-            _db = db;
-        }
-        public IActionResult Index()
-        {
-            var products = _db.Products
-                           .Include(p => p.Category)
-                           .ToList();
-            return View(products);
-        }
+        //public ProductController(InventoryDbContext db)
+        //{
+        //    _db = db;
+        //}
+        //public IActionResult Index()
+        //{
+        //    var products = _db.Product
+        //                   .Include(p => p.Category)
+        //                   .ToList();
+        //    return View(products);
+        //}
 
-        [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
+        //[HttpGet]
+        //public IActionResult Create()
+        //{
+        //    return View();
+        //}
 
-        [HttpPost]
-        public IActionResult Create(Products product)
+        //[HttpPost]
+        //public IActionResult Create(Product product)
 
-        {
-            if (ModelState.IsValid)
-            {
-                _db.Products.Add(product);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
-            }
-            else
-            {
-                return View(product);
-            }
+        //{
+        //    if (ModelState.IsValid)
+        //    {
+        //        _db.Product.Add(product);
+        //        _db.SaveChanges();
+        //        return RedirectToAction("Index");
+        //    }
+        //    else
+        //    {
+        //        return View(product);
+        //    }
 
-        }
+        //}
 
     }
 }
