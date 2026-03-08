@@ -22,6 +22,7 @@ namespace inventory_management_system.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+          
             return View();
         }
 
@@ -39,9 +40,49 @@ namespace inventory_management_system.Controllers
                 return View(category);
             }
 
+        }
 
 
+        public IActionResult Edit(int id)
+        {
+            var category = _db.Categories
+                            .Find(id);
 
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            return View(category);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(ProductCategory category)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Categories.Update(category);
+                _db.SaveChanges();
+                return RedirectToAction("Index");
+            }
+
+            return View(category);
+        }
+
+
+        public IActionResult Delete(int id)
+        {
+            var category = _db.Categories.Find(id);
+
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            _db.Categories.Remove(category);
+            _db.SaveChanges();
+
+            return RedirectToAction("Index");
         }
     }
 }
