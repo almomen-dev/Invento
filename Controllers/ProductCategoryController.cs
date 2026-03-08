@@ -42,11 +42,10 @@ namespace inventory_management_system.Controllers
 
         }
 
-
+      
         public IActionResult Edit(int id)
         {
-            var category = _db.Categories
-                            .Find(id);
+            var category = _db.Categories.Find(id);
 
             if (category == null)
             {
