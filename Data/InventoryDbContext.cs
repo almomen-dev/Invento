@@ -9,6 +9,7 @@ namespace inventory_management_system.Data
         {
         }
         public DbSet<ProductCategory> Categories { get; set; }
+        public DbSet<SubCategory> SubCategories { get; set; }
         public DbSet<Product> Products { get; set; }
        
     }

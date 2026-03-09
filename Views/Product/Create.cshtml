@@ -1,5 +1,6 @@
 ﻿@model inventory_management_system.Models.Product
 
+
 <div class="container mt-5" style="max-width: 600px;">
     <div class="card shadow-lg bg-dark border-0">
         <div class="card-header bg-dark text-white text-center">
@@ -22,15 +23,31 @@
                     <input asp-for="ProductCode" class="form-control" placeholder="Enter Product Code" />
                     <span asp-validation-for="ProductCode" class="text-danger"></span>
                 </div>
+                
+                // this one is for category dropdown
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Category</label>
+                    <select id="CategoryId" class="form-select">
+                        <option value="">-- Select Category --</option>
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Id">@item.CategoryName</option>
+                        }
+                    </select>
+                </div>
 
                 
+                // this is for subcategory dropdown
                 <div class="mb-3">
-                    <label asp-for="CategoryId" class="form-label fw-bold">Category</label>
-                    <select asp-for="CategoryId" class="form-select"
-                            asp-items="@(new SelectList(ViewBag.Categories, "Id", "CategoryName"))">
-                        <option value="">-- Select Category --</option>
+                    <label asp-for="SubCategoryId" class="form-label fw-bold">SubCategory</label>
+                    <select asp-for="SubCategoryId" class="form-select">
+                        <option value="">-- Select SubCategory --</option>
+                        @foreach (var item in ViewBag.SubCategories)
+                        {
+                            <option value="item.Id">@item.SubCategoryName (@item.Category.CategoryName)</option>
+                        }
                     </select>
-                    <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    <span asp-validation-for="SubCategoryId" class="text-danger"></span>
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">Create</button>
@@ -39,3 +56,4 @@
         </div>
     </div>
 </div>
+
