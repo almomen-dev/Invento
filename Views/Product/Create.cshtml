@@ -43,7 +43,7 @@
                         <option value="">-- Select SubCategory --</option>
                         @foreach (var item in ViewBag.SubCategories)
                         {
-                            <option value="item.Id">@item.SubCategoryName (@item.Category.CategoryName)</option>
+                            <option value="@item.Id">@item.SubCategoryName (@item.Category.CategoryName)</option>
                         }
                     </select>
                     <span asp-validation-for="SubCategoryId" class="text-danger"></span>
