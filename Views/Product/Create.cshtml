@@ -1,58 +1,41 @@
 ﻿@model inventory_management_system.Models.Product
 
+@{
+    ViewData["Title"] = "Create Product";
+}
 
-<div class="container mt-5" style="max-width: 600px;">
-    <div class="card shadow-lg bg-dark border-0">
-        <div class="card-header bg-dark text-white text-center">
-            <h3>Create New Product</h3>
+<div class="container my-4" style="max-width: 700px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h4 class="mb-0">Create Product</h4>
         </div>
         <div class="card-body">
-
             <form asp-action="Create" method="post">
-
-               
                 <div class="mb-3">
-                    <label asp-for="ProductName" class="form-label fw-bold">Product Name</label>
-                    <input asp-for="ProductName" class="form-control" placeholder="Enter Product Name" />
+                    <label asp-for="ProductName" class="form-label fw-semibold">Product Name</label>
+                    <input asp-for="ProductName" class="form-control" placeholder="Enter product name" />
                     <span asp-validation-for="ProductName" class="text-danger"></span>
                 </div>
 
-                
                 <div class="mb-3">
-                    <label asp-for="ProductCode" class="form-label fw-bold">Product Code</label>
-                    <input asp-for="ProductCode" class="form-control" placeholder="Enter Product Code" />
+                    <label asp-for="ProductCode" class="form-label fw-semibold">Product Code</label>
+                    <input asp-for="ProductCode" class="form-control" placeholder="Enter product code" />
                     <span asp-validation-for="ProductCode" class="text-danger"></span>
                 </div>
-                
-                <div class="mb-3">
-                    <label class="form-label fw-bold">Category</label>
-                    <select id="CategoryId" class="form-select">
-                        <option value="">-- Select Category --</option>
-                        @foreach (var item in ViewBag.Categories)
-                        {
-                            <option value="@item.Id">@item.CategoryName</option>
-                        }
-                    </select>
-                </div>
 
-                
-               
                 <div class="mb-3">
-                    <label asp-for="SubCategoryId" class="form-label fw-bold">SubCategory</label>
-                    <select asp-for="SubCategoryId" class="form-select">
+                    <label asp-for="SubCategoryId" class="form-label fw-semibold">SubCategory</label>
+                    <select asp-for="SubCategoryId" class="form-select" asp-items="ViewBag.SubCategories">
                         <option value="">-- Select SubCategory --</option>
-                        @foreach (var item in ViewBag.SubCategories)
-                        {
-                            <option value="@item.Id">@item.SubCategoryName (@item.Category.CategoryName)</option>
-                        }
                     </select>
                     <span asp-validation-for="SubCategoryId" class="text-danger"></span>
                 </div>
 
-                <button type="submit" class="btn btn-primary w-100">Create</button>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary px-4">Create</button>
+                    <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+                </div>
             </form>
-
         </div>
     </div>
 </div>
-

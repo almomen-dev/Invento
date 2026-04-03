@@ -1,34 +1,123 @@
-﻿@model IEnumerable<SubCategory>
+﻿@using inventory_management_system.Models
 
-<h1>Products List</h1>
-<a asp-action="Create" class="btn btn-primary">Create Product SubCategory</a>
+@{
+    ViewData["Title"] = "SubCategories";
+}
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Id</th>
-            <th>SubCategory Name</th>
-            <th>Category Name</th>
+<div class="container-fluid px-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <div>
+            <h1 class="fw-semibold mb-1">SubCategories</h1>
+            <p class="text-muted">Manage your product subcategories</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 py-2">
+            + Create New SubCategory
+        </a>
+    </div>
 
-            
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.Id</td>
-                <td>@item.SubCategoryName</td>
-                <td>@item.Category?.CategoryName</td>
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-0">Total SubCategories</p>
+                            <h2 class="fw-bold mb-0">@Model.Count</h2> 
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            📂
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-0">Active SubCategories</p>
+                            <h2 class="fw-bold mb-0">@Model.Count</h2> 
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            ✓
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                
+    <!-- SubCategories Table -->
+    <div class="card border shadow-sm">
+        <div class="card-header bg-white py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-0 fw-semibold">All SubCategories</h5>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search subcategories...">
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-bordered mb-0" id="subcategoryTable">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>SubCategory Name</th>
+                        <th>Category Name</th>
+                        <th style="width: 250px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Id</td>
+                            <td class="fw-semibold">@item.SubCategoryName</td>
+                            <td>@(item.Category?.CategoryName ?? "No Category")</td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-warning px-3 py-2">
+                                        Edit
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id"
+                                       class="btn btn-danger px-3 py-2"
+                                       onclick="return confirm('Delete @item.SubCategoryName?')">
+                                        Delete
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer bg-white py-3">
+            <div class="text-muted">
+                Showing @Model.Count subcategories
+            </div>
+        </div>
+    </div>
+</div>
 
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
+<script>
+    document.getElementById('searchInput').addEventListener('keyup', function() {
+        let searchValue = this.value.toLowerCase();
+        let rows = document.querySelectorAll('#subcategoryTable tbody tr');
 
-</table>
+        rows.forEach(row => {
+            let subcategoryName = row.cells[1].innerText.toLowerCase();
+            let categoryName = row.cells[2].innerText.toLowerCase();
+            if (subcategoryName.includes(searchValue) || categoryName.includes(searchValue)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+</script>

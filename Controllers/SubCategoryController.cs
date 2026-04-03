@@ -13,14 +13,14 @@ namespace inventory_management_system.Controllers
         {
             _db = db;
         }
+
         public IActionResult Index()
         {
             var subcategories = _db.SubCategories
-                               .Include(s =>s.Category)
+                               .Include(s => s.Category)
                                .ToList();
             return View(subcategories);
         }
-
 
         [HttpGet]
         public IActionResult Create()
@@ -28,7 +28,6 @@ namespace inventory_management_system.Controllers
             ViewBag.CategoryId = new SelectList(_db.Categories, "Id", "CategoryName");
             return View();
         }
-
 
         [HttpPost]
         public IActionResult Create(SubCategory subcategory)
@@ -45,22 +44,27 @@ namespace inventory_management_system.Controllers
             return View(subcategory);
         }
 
-
+ 
         public IActionResult Edit(int id)
         {
-            var subcategory = _db.SubCategories.Find(id);
+            var subcategory = _db.SubCategories
+                               .Include(s => s.Category)  
+                               .FirstOrDefault(s => s.Id == id);
 
             if (subcategory == null)
             {
                 return NotFound();
             }
 
+            ViewBag.CategoryId = new SelectList(_db.Categories, "Id", "CategoryName", subcategory.CategoryId);
             return View(subcategory);
         }
 
         [HttpPost]
         public IActionResult Edit(SubCategory subcategory)
         {
+            ModelState.Remove("Category");
+
             if (ModelState.IsValid)
             {
                 _db.SubCategories.Update(subcategory);
@@ -68,9 +72,9 @@ namespace inventory_management_system.Controllers
                 return RedirectToAction("Index");
             }
 
+            ViewBag.CategoryId = new SelectList(_db.Categories, "Id", "CategoryName", subcategory.CategoryId);
             return View(subcategory);
         }
-
 
         public IActionResult Delete(int id)
         {
@@ -78,7 +82,6 @@ namespace inventory_management_system.Controllers
 
             if (subcategory == null)
             {
-
                 return NotFound();
             }
 
