@@ -12,17 +12,36 @@ namespace inventory_management_system.Controllers
         {
             _db = db;
         }
+
         public IActionResult Index()
         {
-            var categories = _db.Categories
-                             .ToList();
+            var categories = _db.Categories.ToList();
             return View(categories);
+        }
+
+      
+        public IActionResult Details(int id)
+        {
+            var category = _db.Categories.Find(id);
+
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            var products = _db.Products
+                .Include(p => p.SubCategory)
+                .ThenInclude(s => s.Category)
+                .Where(p => p.SubCategory != null && p.SubCategory.CategoryId == id)
+                .ToList();
+
+            ViewBag.CategoryName = category.CategoryName;
+            return View(products);
         }
 
         [HttpGet]
         public IActionResult Create()
         {
-          
             return View();
         }
 
@@ -39,10 +58,8 @@ namespace inventory_management_system.Controllers
             {
                 return View(category);
             }
-
         }
 
-      
         public IActionResult Edit(int id)
         {
             var category = _db.Categories.Find(id);
@@ -67,7 +84,6 @@ namespace inventory_management_system.Controllers
 
             return View(category);
         }
-
 
         public IActionResult Delete(int id)
         {

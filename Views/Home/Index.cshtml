@@ -1,8 +1,86 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model inventory_management_system.Models.ViewModels.HomeVM
+
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Hey There!!</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Banner -->
+<div class="bg-primary text-white text-center" style="border-radius: 20px; padding: 3rem 0; margin: 1rem;">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Inventory Management System</h1>
+        <p class="lead">Manage your products, track stock, and organize categories</p>
+        <a href="/Product" class="btn btn-light btn-lg mt-3">Browse All Products →</a>
+    </div>
 </div>
+
+<!-- Categories Section (First - as navigation) -->
+<!-- Categories Section (First - as navigation) -->
+<div class="row g-4">
+    @foreach (var cat in Model.Categories)
+    {
+        <div class="col-md-3 col-sm-6">
+            <a href="/ProductCategory/Details/@cat.Id" class="text-decoration-none">
+                <div class="card shadow-sm h-100 text-center category-card" style="cursor: pointer; background: white; border: 1px solid #e0e0e0;">
+                    <div class="card-body">
+                        <div style="font-size: 2.5rem;">📂</div>
+                        <h5 class="card-title mt-2">@cat.CategoryName</h5>
+                        <small class="text-muted">@cat.CategoryDescription</small>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<!-- Products Section (Second - showing all products) -->
+<div class="bg-white py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">🛒 All Products</h2>
+        <div class="row g-4">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.ProductName</h5>
+                            <p class="card-text text-muted small">Code: @product.ProductCode</p>
+                            <p class="card-text">
+                                <span class="badge bg-secondary">
+                                    @(product.SubCategory?.Category?.CategoryName ?? "No Category")
+                                </span>
+                            </p>
+                            <a href="/Product/Details/@product.Id" class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container text-center py-5">
+    <h2 class="mb-5">✨ Features</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div style="font-size: 2.5rem;">📦</div>
+            <h4 class="mt-2">Product Management</h4>
+            <p>Add, edit, and organize your products easily</p>
+        </div>
+        <div class="col-md-4">
+            <div style="font-size: 2.5rem;">📁</div>
+            <h4 class="mt-2">Category System</h4>
+            <p>Categories & Subcategories for better organization</p>
+        </div>
+        <div class="col-md-4">
+            <div style="font-size: 2.5rem;">📊</div>
+            <h4 class="mt-2">Stock Tracking</h4>
+            <p>Monitor your inventory in real-time</p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-secondary text-white text-center py-3 mt-4">
+    <p class="mb-0">© 2025 Inventory Management System | All Rights Reserved</p>
+</footer>

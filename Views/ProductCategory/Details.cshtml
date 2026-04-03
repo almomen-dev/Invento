@@ -1,0 +1,43 @@
+﻿@model List<inventory_management_system.Models.Product>
+
+@{
+    ViewData["Title"] = @ViewBag.CategoryName;
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>@ViewBag.CategoryName</h2>
+        <a href="/Home" class="btn btn-success">← Back to Home</a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            <h4>No products found in this category</h4>
+            <p>Add some products to see them here.</p>
+            <a href="/Product/Create" class="btn btn-primary">Add Product</a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.ProductName</h5>
+                            <p class="card-text text-muted small">Code: @product.ProductCode</p>
+                            <p class="card-text">
+                                <span class="badge bg-info">
+                                    @(product.SubCategory?.SubCategoryName ?? "No SubCategory")
+                                </span>
+                            </p>
+                            <a href="/Product/Details/@product.Id" class="btn btn-primary btn-sm w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
