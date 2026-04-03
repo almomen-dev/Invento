@@ -4,7 +4,7 @@
     ViewData["Title"] = "Create Product";
 }
 
-<div class="container my-4" style="max-width: 700px;">
+<div class="container my-4" style="max-width: 600px;">
     <div class="card shadow-sm">
         <div class="card-header bg-white">
             <h4 class="mb-0">Create Product</h4>
@@ -24,6 +24,13 @@
                 </div>
 
                 <div class="mb-3">
+                    <label class="form-label fw-semibold">Category</label>
+                    <select id="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
                     <label asp-for="SubCategoryId" class="form-label fw-semibold">SubCategory</label>
                     <select asp-for="SubCategoryId" class="form-select" asp-items="ViewBag.SubCategories">
                         <option value="">-- Select SubCategory --</option>
@@ -32,7 +39,7 @@
                 </div>
 
                 <div class="mt-4">
-                    <button type="submit" class="btn btn-primary px-4">Create</button>
+                    <button type="submit" class="btn btn-primary px-4">Create Product</button>
                     <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
                 </div>
             </form>

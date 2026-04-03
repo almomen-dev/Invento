@@ -3,7 +3,6 @@ using inventory_management_system.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using System.Linq;
 
 namespace inventory_management_system.Controllers
 {
@@ -15,6 +14,7 @@ namespace inventory_management_system.Controllers
         {
             _db = db;
         }
+
         public IActionResult Index()
         {
             var products = _db.Products
@@ -27,19 +27,14 @@ namespace inventory_management_system.Controllers
         [HttpGet]
         public IActionResult Create()
         {
-
-            ViewBag.Categories = _db.Categories.ToList();
-            ViewBag.SubCategories = _db.SubCategories.ToList();
+            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName");
+            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName");
             return View();
         }
 
         [HttpPost]
         public IActionResult Create(Product product)
-
         {
-            ViewBag.Categories = _db.Categories.ToList();
-            ViewBag.SubCategories = _db.SubCategories.ToList();
-           
             ModelState.Remove("SubCategory");
             ModelState.Remove("Category");
 
@@ -49,44 +44,30 @@ namespace inventory_management_system.Controllers
                 _db.SaveChanges();
                 return RedirectToAction("Index");
             }
-            else
-            {
-              
-                return View(product);
-            }
 
+            
+            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
+            return View(product);
         }
-
-       
 
         public IActionResult Edit(int id)
         {
-            var product = _db.Products
-                        .Include(p => p.SubCategory)
-                        .ThenInclude(s => s.Category)
-                        .FirstOrDefault(p => p.Id == id);
+            var product = _db.Products.Find(id);
 
             if (product == null)
             {
                 return NotFound();
             }
-            // Categories for first dropdown
-            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName");
 
-            // SubCategories for second dropdown
-            ViewBag.SubCategories = new SelectList(_db.SubCategories, "Id", "SubCategoryName", product.SubCategoryId);
+            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
             return View(product);
         }
 
         [HttpPost]
         public IActionResult Edit(Product product)
         {
-            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName");
-            ViewBag.SubCategories = new SelectList(_db.SubCategories, "Id", "SubCategoryName", product.SubCategoryId);
-
-
-            ModelState.Remove("SubCategory"); 
-            ModelState.Remove("Category"); 
+            ModelState.Remove("SubCategory");
+            ModelState.Remove("Category");
 
             if (ModelState.IsValid)
             {
@@ -95,7 +76,7 @@ namespace inventory_management_system.Controllers
                 return RedirectToAction("Index");
             }
 
-           
+            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
             return View(product);
         }
 
@@ -107,7 +88,6 @@ namespace inventory_management_system.Controllers
             {
                 return NotFound();
             }
-
 
             _db.Products.Remove(product);
             _db.SaveChanges();
