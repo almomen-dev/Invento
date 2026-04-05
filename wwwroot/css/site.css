@@ -12,41 +12,6 @@ html {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
-}
-
-body {
-  margin-bottom: 60px;
-}
-
-
-
-/* Navbar styling - ALL links white, active orange */
-.navbar.bg-primary .navbar-nav .nav-link {
-    color: #ffffff !important;
-}
-
-    .navbar.bg-primary .navbar-nav .nav-link.active {
-        color: #ffc107 !important;
-        font-weight: bold !important;
-    }
-
-    .navbar.bg-primary .navbar-nav .nav-link:hover {
-        color: #ffd966 !important;
-    }
-
-/* Dropdown links also white */
-.navbar.bg-primary .dropdown-menu .dropdown-item {
-    color: #333333;
-}
-
-    .navbar.bg-primary .dropdown-menu .dropdown-item:hover {
-        background-color: #0d6efd;
-        color: white;
-    }
-
 
 .category-card {
     transition: all 0.3s ease;
