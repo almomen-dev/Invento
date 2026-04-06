@@ -1,7 +1,7 @@
 ﻿@model inventory_management_system.Models.Employee
 @{
     ViewData["Title"] = "Customer Profile";
-    var profileImageUrl = ViewBag.ProfileImageUrl as string ?? "/uploads/profiles/momen.png";
+    var profileImageUrl = "/uploads/profiles/momen.png";
     var isAdmin = User.IsInRole("Admin");
     var isManager = User.IsInRole("Manager");
     var profileType = isAdmin ? "Admin" : (isManager ? "Manager" : "Employee/Customer");
