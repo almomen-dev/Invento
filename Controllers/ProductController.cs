@@ -44,6 +44,16 @@ namespace inventory_management_system.Controllers
             {
                 _db.Products.Add(product);
                 _db.SaveChanges();
+
+                // Auto-create stock for new product
+                var stock = new Stock
+                {
+                    ProductId = product.Id,
+                    Quantity = 0
+                };
+                _db.Stocks.Add(stock);
+                _db.SaveChanges();
+
                 return RedirectToAction("Index");
             }
 

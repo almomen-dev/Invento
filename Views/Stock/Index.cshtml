@@ -1,0 +1,157 @@
+﻿@model IEnumerable<inventory_management_system.Models.Stock>
+
+@{
+    ViewData["Title"] = "Stock Management";
+}
+
+<div class="container-fluid px-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <div>
+            <h1 class="fw-semibold mb-1">Stock Management</h1>
+            <p class="text-muted">Monitor and manage your inventory stock levels</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary px-4 py-2">
+            + Add Stock
+        </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-0">Total Products</p>
+                            <h2 class="fw-bold mb-0">@Model.Count()</h2>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            📦
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-0">Total Stock Quantity</p>
+                            <h2 class="fw-bold mb-0">@Model.Sum(s => s.Quantity)</h2>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            📊
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-0">Out of Stock</p>
+                            <h2 class="fw-bold mb-0 text-danger">@Model.Count(s => s.Quantity == 0)</h2>
+                        </div>
+                        <div class="bg-light rounded p-3">
+                            ❌
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stock Table -->
+    <div class="card border shadow-sm">
+        <div class="card-header bg-white py-3">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="mb-0 fw-semibold">Current Stock</h5>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search products...">
+                        <button id="searchBtn" class="btn btn-primary">
+                            <i class="bi bi-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-bordered mb-0" id="stockTable">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Product Code</th>
+                        <th>Category</th>
+                        <th>Current Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var statusClass = item.Quantity == 0 ? "danger" : (item.Quantity < 10 ? "warning" : "success");
+                        var statusText = item.Quantity == 0 ? "Out of Stock" : (item.Quantity < 10 ? "Low Stock" : "In Stock");
+
+                        <tr>
+                            <td class="fw-semibold">@item.Product?.ProductName</td>
+                            <td>@item.Product?.ProductCode</td>
+                            <td>@item.Product?.SubCategory?.Category?.CategoryName</td>
+                            <td>
+                                <span class="fw-bold @(item.Quantity == 0 ? "text-danger" : (item.Quantity < 10 ? "text-warning" : "text-success"))">
+                                    @item.Quantity
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge bg-@statusClass">
+                                    @statusText
+                                </span>
+                            </td>
+                            <td>
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Update Stock</a>
+                                   
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">Delete</a>
+                                    <a asp-action="History" asp-route-productId="@item.ProductId" class="btn btn-info btn-sm text-white">History</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterTable() {
+        let searchValue = document.getElementById('searchInput').value.toLowerCase();
+        let rows = document.querySelectorAll('#stockTable tbody tr');
+
+        rows.forEach(row => {
+            let productName = row.cells[0].innerText.toLowerCase();
+            if (productName.includes(searchValue)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+
+    document.getElementById('searchBtn').addEventListener('click', filterTable);
+
+
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            filterTable();
+        }
+    });
+</script>

@@ -107,6 +107,9 @@
                 <a asp-controller="Product" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Product", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
                     <i class="bi bi-box-seam"></i><span>Products</span>
                 </a>
+                <a asp-controller="Stock" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Stock", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-clipboard-data"></i><span>Stock</span>
+                </a>
             </div>
 
             <div class="sidebar-footer">
