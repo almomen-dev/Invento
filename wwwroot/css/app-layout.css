@@ -53,7 +53,7 @@ body.auth-layout {
     left: 0;
     right: 0;
     height: var(--navbar-height);
-    background: #fff;
+    background: #ffdbdc;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -121,7 +121,7 @@ body.auth-layout {
     left: 0;
     bottom: 0;
     width: var(--sidebar-width-expanded);
-    background: #fff;
+    background: #ffdbdc;
     border-right: 1px solid var(--border);
     overflow-y: auto;
     padding: 16px 0;
@@ -141,7 +141,7 @@ body.auth-layout {
     justify-content: center;
     width: 100%;
     padding: 16px;
-    background: #f8f9fa;
+    background: #804397;
     border: none;
     border-bottom: 1px solid var(--border);
     cursor: pointer;
