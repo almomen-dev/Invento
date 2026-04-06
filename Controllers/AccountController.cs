@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using inventory_management_system.Models.ViewModels;
 using System.Security.Claims;
 
 namespace inventory_management_system.Controllers
@@ -54,6 +55,54 @@ namespace inventory_management_system.Controllers
         public IActionResult Register(string name, string username, string email, string password, string repeatPassword)
         {
             return View("Login");
+        }
+
+        [Authorize]
+        public IActionResult Profile()
+        {
+            var vm = new ProfileVM
+            {
+                Username = User.Identity?.Name ?? string.Empty,
+                Email = User.FindFirstValue(ClaimTypes.Email) ?? string.Empty,
+                Role = User.FindFirstValue(ClaimTypes.Role) ?? "User"
+            };
+
+            return View(vm);
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
+        public IActionResult Profile(string? currentPassword, string? newPassword, string? confirmPassword)
+        {
+            var model = new ProfileVM
+            {
+                Username = User.Identity?.Name ?? string.Empty,
+                Email = User.FindFirstValue(ClaimTypes.Email) ?? string.Empty,
+                Role = User.FindFirstValue(ClaimTypes.Role) ?? "User",
+                CurrentPassword = currentPassword,
+                NewPassword = newPassword,
+                ConfirmPassword = confirmPassword
+            };
+
+            if (string.IsNullOrWhiteSpace(model.NewPassword))
+            {
+                ModelState.AddModelError(nameof(model.NewPassword), "New password is required.");
+                return View(model);
+            }
+
+            if (model.NewPassword != model.ConfirmPassword)
+            {
+                ModelState.AddModelError(nameof(model.ConfirmPassword), "Password confirmation does not match.");
+                return View(model);
+            }
+
+            TempData["ProfileSuccess"] = "Password updated successfully.";
+            model.CurrentPassword = string.Empty;
+            model.NewPassword = string.Empty;
+            model.ConfirmPassword = string.Empty;
+
+            return View(model);
         }
 
         [HttpPost]

@@ -1,7 +1,9 @@
 ﻿@{
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var pageTitle = ViewData["Title"]?.ToString() ?? "Dashboard";
-    var isAccountPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase);
+    var isAccountPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(currentAction, "Login", StringComparison.OrdinalIgnoreCase);
     var isAuthenticated = User.Identity?.IsAuthenticated == true;
     var displayName = User.Identity?.Name ?? "JD";
 }
@@ -71,6 +73,10 @@
             <div class="dropdown">
                 <button class="user-avatar border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">@displayName[..Math.Min(2, displayName.Length)].ToUpper()</button>
                 <ul class="dropdown-menu dropdown-menu-end app-user-menu">
+                    @if (isAuthenticated)
+                    {
+                        <li><a class="dropdown-item" asp-controller="Customer" asp-action="Profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                    }
                     <li><a class="dropdown-item" asp-controller="Home" asp-action="Privacy"><i class="bi bi-shield-lock me-2"></i>Privacy</a></li>
                     @if (isAuthenticated)
                     {
@@ -115,11 +121,11 @@
             </div>
 
             <div class="sidebar-footer">
-                <a asp-controller="Home" asp-action="Privacy" class="sidebar-profile">
+                <a asp-controller="Customer" asp-action="Profile" class="sidebar-profile">
                     <img src="https://via.placeholder.com/32" alt="Profile" />
                     <div class="sidebar-profile-info">
-                        <div class="sidebar-profile-name">John Doe</div>
-                        <div class="sidebar-profile-role">Admin</div>
+                        <div class="sidebar-profile-name">@displayName</div>
+                        <div class="sidebar-profile-role">Customer Profile</div>
                     </div>
                 </a>
             </div>
