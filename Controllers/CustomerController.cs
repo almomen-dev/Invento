@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using inventory_management_system.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace inventory_management_system.Controllers
 {
+    [Authorize]
     public class CustomerController : Controller
     {
         public IActionResult Index()

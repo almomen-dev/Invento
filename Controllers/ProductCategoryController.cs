@@ -1,10 +1,12 @@
 ﻿using inventory_management_system.Data;
 using inventory_management_system.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace inventory_management_system.Controllers
 {
+    [Authorize]
     public class ProductCategoryController : Controller
     {
         private readonly InventoryDbContext _db;

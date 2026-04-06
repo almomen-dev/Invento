@@ -10,6 +10,22 @@
     --bg-light: #f8f9fa;
 }
 
+.logout-nav-btn {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.logout-nav-btn:hover {
+    color: var(--bg-dark);
+    border-bottom-color: var(--accent);
+}
+
 * {
     box-sizing: border-box;
 }
