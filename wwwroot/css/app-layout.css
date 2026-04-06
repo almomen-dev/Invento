@@ -296,7 +296,7 @@ body.auth-layout {
 .app-main {
     margin-left: var(--sidebar-width-expanded);
     margin-top: var(--navbar-height);
-    padding: 28px 32px;
+    padding: 0.125rem 32px 28px 32px;
     min-height: calc(100vh - var(--navbar-height));
     transition: margin-left 0.3s ease;
 }
@@ -414,3 +414,23 @@ body.auth-layout {
         display: none;
     }
 }
+
+
+.user-avatar {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+    .user-avatar img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+    }

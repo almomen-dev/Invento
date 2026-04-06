@@ -47,31 +47,17 @@
                 <li>
                     <a asp-controller="Product" asp-action="Index" class="@(string.Equals(currentController, "Product", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Products</a>
                 </li>
-                <li>
-                    @if (isAuthenticated)
-                    {
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="logout-nav-btn">Logout</button>
-                        </form>
-                    }
-                    else
-                    {
-                        <a asp-controller="Account" asp-action="Login" class="@(string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
-                            Login
-                        </a>
-                    }
-                </li>
+             
             </ul>
 
             <div class="spacer"></div>
 
-            <button class="btn btn-sm btn-light position-relative me-1 border-0 bg-transparent" type="button" aria-label="Notifications">
-                <i class="bi bi-bell"></i>
-            </button>
+            
 
             <div class="dropdown">
-                <button class="user-avatar border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">@displayName[..Math.Min(2, displayName.Length)].ToUpper()</button>
+                <button class="user-avatar border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="https://novapicsly.com/wp-content/uploads/2026/02/aesthetic-spider-man-pfp-foggy-night-city-atmosphere-768x768.webp" alt="Profile" style="border-radius: 50%; width: 32px; height: 32px; object-fit: cover; object-position: center;" />
+                </button>
                 <ul class="dropdown-menu dropdown-menu-end app-user-menu">
                     @if (isAuthenticated)
                     {
@@ -122,7 +108,7 @@
 
             <div class="sidebar-footer">
                 <a asp-controller="Customer" asp-action="Profile" class="sidebar-profile">
-                    <img src="https://via.placeholder.com/32" alt="Profile" />
+                    <img src="https://novapicsly.com/wp-content/uploads/2026/02/aesthetic-spider-man-pfp-foggy-night-city-atmosphere-768x768.webp" alt="Profile" />
                     <div class="sidebar-profile-info">
                         <div class="sidebar-profile-name">@displayName</div>
                         <div class="sidebar-profile-role">Customer Profile</div>
@@ -132,16 +118,7 @@
         </aside>
 
         <main class="app-main" id="mainContent">
-            <div class="page-header">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="breadcrumb-link">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">@pageTitle</li>
-                    </ol>
-                </nav>
-                <h1>@pageTitle</h1>
-            </div>
-
+           
             @RenderBody()
         </main>
 

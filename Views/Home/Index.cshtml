@@ -4,13 +4,12 @@
     ViewData["Title"] = "Home";
 }
 
-<!-- Hero Banner  -->
-
+<!-- Hero Banner -->
 <div class="bg-primary text-white text-center" style="border-radius: 20px; padding: 3rem 0; margin: 1rem;">
     <div class="container">
         <h2 class="fw-bold mb-3">Inventory Management System</h2>
         <p class="mb-3">Manage your products, track stock, and organize categories</p>
-        <a href="/Product" class="btn btn-light btn-lg px-5">Browse All Products →</a>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-light btn-lg px-5">Browse All Products →</a>
     </div>
 </div>
 
