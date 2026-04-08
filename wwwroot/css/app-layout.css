@@ -7,7 +7,7 @@
     --border: #e2e2e2;
     --text-muted: #6c757d;
     --bg-dark: #1a1a1a;
-    --bg-light: #f8f9fa;
+    --bg-light: #f2f4f8;
 }
 
 .logout-nav-btn {
@@ -673,3 +673,20 @@ body.auth-layout {
         gap: 10px;
     }
 }
+
+
+
+/* DISABLE ALL SIDEBAR TRANSITIONS */
+.app-sidebar,
+.app-sidebar *,
+.app-main,
+.app-footer,
+.sidebar-link span,
+.sidebar-profile-info,
+.sidebar-section-label {
+    transition: none !important;
+    -webkit-transition: none !important;
+    -moz-transition: none !important;
+    -o-transition: none !important;
+}
+

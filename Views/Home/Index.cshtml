@@ -4,76 +4,69 @@
     ViewData["Title"] = "Home";
 }
 
-<!-- Hero Banner with Image -->
-<div class="position-relative text-white text-center overflow-hidden" style="border-radius: 20px; margin: 1rem 0; height: 350px;">
-    <img src="/uploads/profiles/hero.png" alt="Hero Banner" style="width: 100%; height: 100%; object-fit: cover; object-position: center 80%;" />
-    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center" style="background: rgba(200, 100, 120, 0.3); border-radius: 20px;" ">
+<!-- Hero Banner with Image - No Gaps -->
+<div style="margin: 0 -32px 0 -32px; padding: 0;">
+    <div class="position-relative text-white text-center overflow-hidden" style="border-radius: 0; margin: 0; padding: 0; height: 350px; width: 100%;">
+        <img src="/uploads/profiles/Banner.jpg" alt="Hero Banner" style="width: 100%; height: 100%; object-fit: cover; object-position: center 80%;" />
 
-
-        <div class="container text-start" style="position: absolute; top: 10px; left: -77px; right: 0;">
-            <h2 class="fw-bold mb-2" style="font-size: 52px; text-shadow: 2px 2px 4px rgba(255,255,255,0.5); color: #2c3e50;">Inventory Management System</h2>
-            <p class="lead mb-3" style="font-size: 22px; text-shadow: 1px 1px 2px rgba(255,255,255,0.5); color: #000000;">Manage your products, track stock, and organize categories</p>
+        <div class="text-center" style="position: absolute; top: 35%; left: 50%; transform: translate(-50%, -50%); width: 100%;">
+            <h2 class="fw-bold mb-2" style="font-size: 52px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); color: rgba(255,255,255,1);">Inventory Management System</h2>
+            <p class="lead mb-3" style="font-size: 22px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); color: rgba(255,255,255,1);">Manage your products, track stock, and organize categories</p>
             <a asp-controller="Product" asp-action="Index" class="btn btn-dark btn-lg px-5 py-3 mb-2">Browse All Products →</a>
         </div>
-
-
     </div>
 </div>
 
+
+<!-- Categories Section Title -->
+<h2 class="text-center mb-4 mt-5">⊞ Categories</h2>
+
 <!-- Categories Section -->
-<div class="row g-4">
+<div class="row g-4 mt-4">
     @foreach (var cat in Model.Categories)
     {
-        <div class="col-md-3 col-sm-6">
+        string categoryImage = cat.CategoryName switch
+        {
+            "Electronics" => "/uploads/profiles/Electro.jpg",
+            "Furniture" => "/uploads/profiles/furniture.jpg",
+            "Books" => "/uploads/profiles/Books.jpg",
+            "Stationery" => "/uploads/profiles/sta.jpg",
+            "IoT & Smart Devices" => "/uploads/profiles/iot.jpg",
+            "Maintenance Tools" => "/uploads/profiles/tools.jpg",
+            "Office Equipment" => "/uploads/profiles/equipment.jpg",
+            "Software & Licenses" => "/uploads/profiles/softa.jpg",
+            _ => null
+        };
+
+        <div class="col-md-3 col-sm-6 mb-4">
             <a href="/ProductCategory/Details/@cat.Id" class="text-decoration-none">
-                <div class="card shadow-sm h-100 text-center category-card" style="cursor: pointer; background: white; border: 1px solid #e0e0e0;">
-                    <div class="card-body">
-                        <div style="font-size: 2.5rem;">
-                            @if (cat.CategoryName == "Electronics")
-                            {
-                                <span>💻</span>
-                            }
-                            else if (cat.CategoryName == "Furniture")
-                            {
-                                <span>🪑</span>
-                            }
-                            else if (cat.CategoryName == "Stationery")
-                            {
-                                <span>📝</span>
-                            }
-                            else if (cat.CategoryName == "Books")
-                            {
-                                <span>📚</span>
-                            }
-                            else if (cat.CategoryName == "IoT & Smart Devices")
-                            {
-                                <span>📱</span>
-                            }
-                            else if (cat.CategoryName == "Maintenance Tools")
-                            {
-                                <span>🔧</span>
-                            }
-                            else if (cat.CategoryName == "Office Equipment")
-                            {
-                                <span>🖨️</span>
-                            }
-                            else if (cat.CategoryName == "Software & Licenses")
-                            {
-                                <span>💿</span>
-                            }
-                            else
-                            {
-                                <span>📦</span>
-                            }
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden category-card" style="cursor: pointer; transition: none;">
+                    <div class="position-relative">
+                        @if (!string.IsNullOrEmpty(categoryImage))
+                        {
+                            <img src="@categoryImage" alt="@cat.CategoryName"
+                                 style="width: 100%; height: 200px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div style="background: #6f42c1; height: 200px;"></div>
+                        }
+
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3 text-white"
+                             style="background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);">
+                            <h4 class="fw-bold mb-0">@cat.CategoryName</h4>
+                            <span class="text-white" style="font-size: 14px;">@cat.CategoryDescription</span>
                         </div>
-                        <h5 class="card-title mt-2">@cat.CategoryName</h5>
-                        <small class="text-muted">@cat.CategoryDescription</small>
                     </div>
                 </div>
             </a>
         </div>
     }
 </div>
+
+
+
+
 
 <!-- Products Section (Second - showing all products) -->
 <div class="bg-white py-5">

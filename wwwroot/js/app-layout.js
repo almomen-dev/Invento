@@ -31,7 +31,6 @@
             collapseSidebar();
             return;
         }
-
         expandSidebar();
     }
 
@@ -41,22 +40,20 @@
             sidebarMenu.classList.remove('mobile-open');
             return;
         }
-
         if (!sidebarMenu.classList.contains('collapsed')) {
             sidebarMenu.classList.add('mobile-open');
         }
     }
 
+    
     sidebarToggle.addEventListener('click', function (event) {
         event.preventDefault();
 
         if (sidebarMenu.classList.contains('collapsed')) {
             expandSidebar();
-
             if (window.innerWidth <= 768) {
                 sidebarMenu.classList.add('mobile-open');
             }
-
             return;
         }
 
@@ -64,11 +61,12 @@
         sidebarMenu.classList.remove('mobile-open');
     });
 
+    
     document.querySelectorAll('.sidebar-link').forEach(function (link) {
-        link.addEventListener('click', function () {
-            if (window.innerWidth <= 768) {
-                sidebarMenu.classList.remove('mobile-open');
-            }
+        link.addEventListener('click', function (event) {
+         
+            event.stopPropagation();
+           
         });
     });
 
