@@ -1,80 +1,160 @@
 ﻿@model inventory_management_system.Models.Product
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Edit Product";
 }
 
-<h1>Edit</h1>
-
-<h4>Product</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Edit">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            <div class="form-group">
-                <label asp-for="ProductName" class="control-label"></label>
-                <input asp-for="ProductName" class="form-control" />
-                <span asp-validation-for="ProductName" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ProductCode" class="control-label"></label>
-                <input asp-for="ProductCode" class="form-control" />
-                <span asp-validation-for="ProductCode" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="SubCategory.CategoryId" class="control-label">Category</label>
-                <select asp-for="SubCategory.CategoryId" class="form-control" asp-items="ViewBag.Categories">
-                    <option value="">-- Select Category --</option>
-                </select>
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="fw-semibold mb-1">Edit Product</h1>
+                    <p class="text-muted">Update product information</p>
+                </div>
+                <a href="javascript:history.back()" class="btn rounded-3 px-4 py-2" style="background-color: #6f42c1; border-color: #6f42c1; color: white;">
+                    <i class="bi bi-arrow-left me-2"></i> Back
+                </a>
             </div>
 
-            <div class="form-group">
-                <label asp-for="SubCategoryId" class="control-label">SubCategory</label>
-                <select asp-for="SubCategoryId" class="form-control" asp-items="ViewBag.SubCategories">
-                    <option value="">-- Select SubCategory --</option>
-                </select>
-                <span asp-validation-for="SubCategoryId" class="text-danger"></span>
+            <!-- Edit Form Card -->
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4 px-4">
+                    <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-pencil-square text-primary me-2"></i>Product Information
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3"></div>
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="CreateAt" />
+                        <input type="hidden" asp-for="CreatedBy" />
+                        <input type="hidden" asp-for="UpdateAt" />
+                        <input type="hidden" asp-for="UpdatedBy" />
+
+                        <div class="row g-4">
+                            <!-- Product Name -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="ProductName" class="form-control rounded-3" placeholder="Product Name" />
+                                    <label asp-for="ProductName">Product Name <span class="text-danger">*</span></label>
+                                </div>
+                                <span asp-validation-for="ProductName" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Product Code -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="ProductCode" class="form-control rounded-3" placeholder="Product Code" />
+                                    <label asp-for="ProductCode">Product Code <span class="text-danger">*</span></label>
+                                </div>
+                                <span asp-validation-for="ProductCode" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Category Dropdown -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select id="CategoryId" class="form-select rounded-3">
+                                        <option value="">-- Select Category --</option>
+                                        @foreach (var cat in ViewBag.Categories)
+                                        {
+                                            <option value="@cat.Value">@cat.Text</option>
+                                        }
+                                    </select>
+                                    <label>Category</label>
+                                </div>
+                            </div>
+
+                            <!-- SubCategory Dropdown -->
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="SubCategoryId" class="form-select rounded-3" asp-items="ViewBag.SubCategories">
+                                        <option value="">-- Select SubCategory --</option>
+                                    </select>
+                                    <label asp-for="SubCategoryId">SubCategory <span class="text-danger">*</span></label>
+                                </div>
+                                <span asp-validation-for="SubCategoryId" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Audit Information (Collapsible) -->
+                        <div class="mt-4 pt-3">
+                            <div class="border-top pt-3">
+                                <h6 class="fw-semibold mb-3">
+                                    <i class="bi bi-info-circle text-muted me-2"></i>Audit Information
+                                </h6>
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <div class="p-2 bg-light rounded-3">
+                                            <label class="text-muted small">Created At</label>
+                                            <div class="small fw-semibold">@Model.CreateAt.ToString("MMM dd, yyyy")</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-2 bg-light rounded-3">
+                                            <label class="text-muted small">Created By</label>
+                                            <div class="small fw-semibold">@Model.CreatedBy</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-2 bg-light rounded-3">
+                                            <label class="text-muted small">Last Updated</label>
+                                            <div class="small fw-semibold">@DateTime.Now.ToString("MMM dd, yyyy")</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-2 bg-light rounded-3">
+                                            <label class="text-muted small">Product ID</label>
+                                            <div class="small fw-semibold">#@Model.Id</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-flex gap-3 mt-4 pt-2">
+                            <button type="submit" class="btn btn-primary px-4 py-2 rounded-3">
+                                <i class="bi bi-save me-2"></i>Save Changes
+                            </button>
+                            <a asp-action="Index" class="btn btn-danger px-4 py-2 rounded-3" style="background-color: #dc3545; border-color: #dc3545;">
+                                <i class="bi bi-x-circle me-2"></i> Cancel
+                            </a>
+                           
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="form-group">
-                <label asp-for="CreateAt" class="control-label"></label>
-                <input asp-for="CreateAt" class="form-control" />
-                <span asp-validation-for="CreateAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UpdateAt" class="control-label"></label>
-                <input asp-for="UpdateAt" class="form-control" />
-                <span asp-validation-for="UpdateAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeleteAt" class="control-label"></label>
-                <input asp-for="DeleteAt" class="form-control" />
-                <span asp-validation-for="DeleteAt" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CreatedBy" class="control-label"></label>
-                <input asp-for="CreatedBy" class="form-control" />
-                <span asp-validation-for="CreatedBy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="UpdatedBy" class="control-label"></label>
-                <input asp-for="UpdatedBy" class="form-control" />
-                <span asp-validation-for="UpdatedBy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="DeletedBy" class="control-label"></label>
-                <input asp-for="DeletedBy" class="form-control" />
-                <span asp-validation-for="DeletedBy" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+@section Scripts {
+    <script>
+        // Filter SubCategories based on selected Category
+        document.getElementById('CategoryId')?.addEventListener('change', function() {
+            var categoryId = this.value;
+            var subCategorySelect = document.getElementById('SubCategoryId');
 
+            if (subCategorySelect) {
+                // Clear current options
+                subCategorySelect.innerHTML = '<option value="">-- Select SubCategory --</option>';
+
+                if (categoryId) {
+                    fetch(`/Product/GetSubCategoriesByCategory?categoryId=${categoryId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            data.forEach(sub => {
+                                var option = document.createElement('option');
+                                option.value = sub.id;
+                                option.textContent = sub.name;
+                                subCategorySelect.appendChild(option);
+                            });
+                        });
+                }
+            }
+        });
+    </script>
+}

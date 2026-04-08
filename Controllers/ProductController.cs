@@ -26,6 +26,22 @@ namespace inventory_management_system.Controllers
             return View(products);
         }
 
+
+        public IActionResult Details(int id)
+        {
+            var product = _db.Products
+                           .Include(p => p.SubCategory)
+                           .ThenInclude(s => s.Category)
+                           .FirstOrDefault(p => p.Id == id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
+
         [HttpGet]
         public IActionResult Create()
         {
@@ -64,14 +80,19 @@ namespace inventory_management_system.Controllers
 
         public IActionResult Edit(int id)
         {
-            var product = _db.Products.Find(id);
+            var product = _db.Products
+                           .Include(p => p.SubCategory)
+                           .FirstOrDefault(p => p.Id == id);
 
             if (product == null)
             {
                 return NotFound();
             }
 
+          
+            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName", product.SubCategory?.CategoryId);
             ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
+
             return View(product);
         }
 
@@ -88,6 +109,7 @@ namespace inventory_management_system.Controllers
                 return RedirectToAction("Index");
             }
 
+            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName", product.SubCategory?.CategoryId);
             ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
             return View(product);
         }

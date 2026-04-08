@@ -53,7 +53,7 @@ body.auth-layout {
     left: 0;
     right: 0;
     height: var(--navbar-height);
-    background: #ffdbdc;
+    background: #6f42c1; /* Violet color */
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -63,9 +63,9 @@ body.auth-layout {
 }
 
 .app-navbar .brand {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 600;
-    color: var(--bg-dark);
+     color: white;
     text-decoration: none;
     letter-spacing: -0.3px;
 }
@@ -78,14 +78,14 @@ body.auth-layout {
     padding: 0;
 }
 
-.app-navbar .nav-links a {
-    font-size: 13px;
-    color: var(--text-muted);
-    text-decoration: none;
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
-    transition: color 0.15s, border-color 0.15s;
-}
+    .app-navbar .nav-links a {
+        font-size: 16px;
+        color: white;
+        text-decoration: none;
+        padding: 4px 0;
+        border-bottom: 2px solid transparent;
+        transition: color 0.15s, border-color 0.15s;
+    }
 
 .app-navbar .nav-links a:hover,
 .app-navbar .nav-links a.active {

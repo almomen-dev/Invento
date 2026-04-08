@@ -42,7 +42,7 @@
 
             <ul class="nav-links">
                 <li>
-                    <a asp-controller="Home" asp-action="Index" class="@(string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Dashboard</a>
+                    <a asp-controller="Home" asp-action="Index" class="@(string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Home</a>
                 </li>
                 <li>
                     <a asp-controller="Customer" asp-action="Index" class="@(string.Equals(currentController, "Customer", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Customers</a>
@@ -55,7 +55,7 @@
 
             <div class="spacer"></div>
 
-            
+            <i class="bi bi-bell" style="font-size: 1.3rem; color: white; cursor: pointer;"></i>
 
             <div class="dropdown">
                 <button class="user-avatar border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -109,6 +109,9 @@
                 </a>
                 <a asp-controller="Stock" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Stock", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
                     <i class="bi bi-clipboard-data"></i><span>Stock</span>
+                </a>
+                <a asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
+                    <i class="bi bi-speedometer2"></i><span>Admin</span>
                 </a>
             </div>
 
