@@ -21,7 +21,6 @@
             </ul>
         </div>
     </div>
-    </div>
 
     <!-- Stats Cards Row -->
     <div class="row g-4 mb-4">
@@ -93,35 +92,112 @@
 
     <!-- Charts Row -->
     <div class="row g-4 mb-4">
-        <div class="col-xl-8">
+        <div class="col-lg-8">
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-header bg-white border-0 pt-4">
-                    <h5 class="fw-semibold mb-0">Product Overview</h5>
-                    <p class="text-muted small">Products by category distribution</p>
+                    <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-graph-up me-2"></i>Products by Category
+                    </h5>
+                    <p class="text-muted small">Product distribution across categories</p>
                 </div>
                 <div class="card-body">
-                    <canvas id="categoryChart" style="height: 300px;"></canvas>
+                    <canvas id="categoryChart" style="height: 300px; width: 100%;"></canvas>
                 </div>
             </div>
         </div>
-        <div class="col-xl-4">
+        <div class="col-lg-4">
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-header bg-white border-0 pt-4">
-                    <h5 class="fw-semibold mb-0">Quick Actions</h5>
-                    <p class="text-muted small">Common tasks</p>
+                    <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-pie-chart me-2"></i>Stock Distribution
+                    </h5>
+                    <p class="text-muted small">Stock by category</p>
+                </div>
+                <div class="card-body">
+                    <canvas id="stockPieChart" style="height: 250px; width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Products and Quick Actions Side by Side -->
+    <div class="row g-4">
+        <!-- Recent Products Table -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="fw-semibold mb-0">Recent Products</h5>
+                            <p class="text-muted small">Latest 5 products added</p>
+                        </div>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-3">
+                            View All <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Code</th>
+                                    <th>Category</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in ViewBag.RecentProducts)
+                                {
+                                    <tr>
+                                        <td>@product.Id</td>
+                                        <td class="fw-semibold">@product.ProductName</td>
+                                        <td>@product.ProductCode</td>
+                                        <td>@(product.SubCategory?.Category?.CategoryName ?? "N/A")</td>
+                                        <td>
+                                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">
+                                                In Stock
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id"
+                                               class="btn btn-sm btn-outline-primary rounded-3">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions Card -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4">
+                    <h5 class="fw-semibold mb-0">
+                        <i class="bi bi-lightning-charge-fill text-warning me-2"></i>Quick Actions
+                    </h5>
+                    <p class="text-muted small">Frequently used tasks</p>
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
-                        <a asp-controller="Product" asp-action="Create" class="btn btn-primary rounded-3 py-2">
+                        <a asp-controller="Product" asp-action="Create" class="btn btn-outline-primary rounded-3 py-2 text-start">
                             <i class="bi bi-plus-circle me-2"></i> Add New Product
                         </a>
-                        <a asp-controller="ProductCategory" asp-action="Create" class="btn btn-outline-primary rounded-3 py-2">
+                        <a asp-controller="ProductCategory" asp-action="Create" class="btn btn-outline-success rounded-3 py-2 text-start">
                             <i class="bi bi-folder-plus me-2"></i> Add New Category
                         </a>
-                        <a asp-controller="SubCategory" asp-action="Create" class="btn btn-outline-primary rounded-3 py-2">
+                        <a asp-controller="SubCategory" asp-action="Create" class="btn btn-outline-info rounded-3 py-2 text-start">
                             <i class="bi bi-diagram-3 me-2"></i> Add New SubCategory
                         </a>
-                        <a asp-controller="Stock" asp-action="Index" class="btn btn-outline-warning rounded-3 py-2">
+                        <a asp-controller="Stock" asp-action="Index" class="btn btn-outline-warning rounded-3 py-2 text-start">
                             <i class="bi bi-database me-2"></i> Manage Stock
                         </a>
                     </div>
@@ -130,125 +206,73 @@
         </div>
     </div>
 
-    <!-- Recent Products Table -->
-    <div class="card border-0 shadow-sm rounded-4">
-        <div class="card-header bg-white border-0 pt-4">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <h5 class="fw-semibold mb-0">Recent Products</h5>
-                    <p class="text-muted small">Latest 5 products added</p>
-                </div>
-                <a asp-controller="Product" asp-action="Index" class="btn btn-sm btn-outline-primary rounded-3">
-                    View All <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-        </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light">
-                        <tr>
-                            <th>ID</th>
-                            <th>Product Name</th>
-                            <th>Code</th>
-                            <th>Category</th>
-                            <th>Stock</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var product in ViewBag.RecentProducts)
-                        {
-                            <tr>
-                                <td>@product.Id</td>
-                                <td class="fw-semibold">@product.ProductName</td>
-                                <td>@product.ProductCode</td>
-                                <td>@(product.SubCategory?.Category?.CategoryName ?? "N/A")</td>
-                                <td>
-                                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill">
-                                        In Stock
-                                    </span>
-                                </td>
-                                <td>
-                                    <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id" 
-                                       class="btn btn-sm btn-outline-primary rounded-3">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
     <!-- Low Stock Alert -->
-    <div class="card border-0 shadow-sm rounded-4 mt-4">
-        <div class="card-header bg-white border-0 pt-4">
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-header bg-white border-0 pt-4">
                     <h5 class="fw-semibold mb-0">
                         <i class="bi bi-exclamation-triangle text-warning me-2"></i>Low Stock Alert
                     </h5>
                     <p class="text-muted small">Products with low inventory</p>
                 </div>
-            </div>
-        </div>
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="bg-light">
-                        <tr>
-                            <th>Product Name</th>
-                            <th>Product Code</th>
-                            <th>Current Stock</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @if (ViewBag.LowStockProducts != null && ViewBag.LowStockProducts.Count > 0)
-                        {
-                            @foreach (var stock in ViewBag.LowStockProducts)
-                            {
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
                                 <tr>
-                                    <td>@stock.Product.ProductName</td>
-                                    <td>@stock.Product.ProductCode</td>
-                                    <td class="fw-bold text-danger">@stock.Quantity</td>
-                                    <td>
-                                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">
-                                            Low Stock
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <a asp-controller="Stock" asp-action="AddStock" asp-route-id="@stock.Product.Id"
-                                           class="btn btn-sm btn-warning rounded-3">
-                                            <i class="bi bi-plus-circle me-1"></i> Add Stock
-                                        </a>
-                                    </td>
+                                    <th>Product Name</th>
+                                    <th>Product Code</th>
+                                    <th>Current Stock</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
                                 </tr>
-                            }
-                        }
-                        else
-                        {
-                            <tr>
-                                <td colspan="5" class="text-center py-4 text-muted">
-                                    <i class="bi bi-check-circle fs-2 d-block mb-2"></i>
-                                    No low stock products found
-                                </td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.LowStockProducts != null && ViewBag.LowStockProducts.Count > 0)
+                                {
+                                    @foreach (var stock in ViewBag.LowStockProducts)
+                                    {
+                                        <tr>
+                                            <td>@stock.Product.ProductName</td>
+                                            <td>@stock.Product.ProductCode</td>
+                                            <td class="fw-bold text-danger">@stock.Quantity</td>
+                                            <td>
+                                                <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill">
+                                                    Low Stock
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Stock" asp-action="AddStock" asp-route-id="@stock.Product.Id"
+                                                   class="btn btn-sm btn-warning rounded-3">
+                                                    <i class="bi bi-plus-circle me-1"></i> Add Stock
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-4 text-muted">
+                                            <i class="bi bi-check-circle fs-2 d-block mb-2"></i>
+                                            No low stock products found
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+</div>
 
 @section Scripts {
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        // Category Chart
+        // Bar Chart - Products by Category
         const ctx = document.getElementById('categoryChart').getContext('2d');
         new Chart(ctx, {
             type: 'bar',
@@ -265,10 +289,35 @@
             options: {
                 responsive: true,
                 maintainAspectRatio: true,
-                plugins: {
-                    legend: {
-                        position: 'top',
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 1 }
                     }
+                },
+                plugins: {
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // Pie Chart - Stock Distribution
+        const pieCtx = document.getElementById('stockPieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.CategoryNames)),
+                datasets: [{
+                    data: @Html.Raw(Json.Serialize(ViewBag.CategoryStockCounts)),
+                    backgroundColor: ['#6f42c1', '#8b5cf6', '#a855f7', '#c084fc', '#e879f9', '#d946ef', '#c026d3', '#a21caf'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: { position: 'bottom' }
                 }
             }
         });

@@ -18,13 +18,13 @@ namespace inventory_management_system.Controllers
 
         public IActionResult Index()
         {
-            // Stats
+            // Your existing code...
             ViewBag.TotalProducts = _db.Products.Count();
             ViewBag.TotalCategories = _db.Categories.Count();
             ViewBag.TotalSubCategories = _db.SubCategories.Count();
             ViewBag.TotalStock = _db.Stocks?.Sum(s => s.Quantity) ?? 0;
 
-            // Recent Products (last 5)
+            // Recent Products
             ViewBag.RecentProducts = _db.Products
                 .Include(p => p.SubCategory)
                 .ThenInclude(s => s.Category)
@@ -32,21 +32,21 @@ namespace inventory_management_system.Controllers
                 .Take(5)
                 .ToList();
 
-            // Chart Data - Products per category
+            
             var categories = _db.Categories.ToList();
             ViewBag.CategoryNames = categories.Select(c => c.CategoryName).ToList();
             ViewBag.CategoryProductCounts = categories.Select(c =>
                 _db.Products.Count(p => p.SubCategory.CategoryId == c.Id)).ToList();
 
-            // Low Stock Products using Stock model
-            var lowStockItems = _db.Stocks
+            
+            ViewBag.CategoryStockCounts = categories.Select(c =>
+                _db.Stocks.Where(s => s.Product.SubCategory.CategoryId == c.Id).Sum(s => s.Quantity)).ToList();
+
+            // Low Stock
+            ViewBag.LowStockProducts = _db.Stocks
                 .Include(s => s.Product)
-                .ThenInclude(p => p.SubCategory)
-                .ThenInclude(s => s.Category)
                 .Where(s => s.Quantity < 5)
                 .ToList();
-
-            ViewBag.LowStockProducts = lowStockItems;
 
             return View();
         }
