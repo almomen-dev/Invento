@@ -70,49 +70,70 @@ namespace inventory_management_system.Controllers
                 _db.Stocks.Add(stock);
                 _db.SaveChanges();
 
+                TempData["Success"] = $"Product '{product.ProductName}' created successfully!";
                 return RedirectToAction("Index");
             }
 
-            
             ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
             return View(product);
         }
 
+
+
+        [HttpGet]
         public IActionResult Edit(int id)
         {
             var product = _db.Products
                            .Include(p => p.SubCategory)
                            .FirstOrDefault(p => p.Id == id);
 
-            if (product == null)
-            {
-                return NotFound();
-            }
+            if (product == null) return NotFound();
 
-          
             ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName", product.SubCategory?.CategoryId);
-            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
+            ViewBag.SubCategories = new SelectList(_db.SubCategories, "Id", "SubCategoryName", product.SubCategoryId);
 
             return View(product);
         }
 
         [HttpPost]
-        public IActionResult Edit(Product product)
+        public IActionResult Edit(Product product, int CategoryId)
         {
             ModelState.Remove("SubCategory");
             ModelState.Remove("Category");
 
-            if (ModelState.IsValid)
+            // If a new category is selected, update the SubCategoryId
+            if (CategoryId > 0)
             {
-                _db.Products.Update(product);
-                _db.SaveChanges();
-                return RedirectToAction("Index");
+                var firstSubCategory = _db.SubCategories.FirstOrDefault(s => s.CategoryId == CategoryId);
+                if (firstSubCategory != null)
+                {
+                    product.SubCategoryId = firstSubCategory.Id;
+                }
             }
 
-            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName", product.SubCategory?.CategoryId);
-            ViewBag.SubCategories = new SelectList(_db.SubCategories.Include(s => s.Category), "Id", "SubCategoryName", product.SubCategoryId);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _db.Products.Update(product);
+                    _db.SaveChanges();
+                    TempData["Success"] = $"Product '{product.ProductName}' updated successfully!";
+                    return RedirectToAction("Index");
+                }
+                catch (Exception ex)
+                {
+                    TempData["Error"] = "Error updating product: " + ex.Message;
+                }
+            }
+
+            // Repopulate dropdowns if validation fails
+            ViewBag.Categories = new SelectList(_db.Categories, "Id", "CategoryName", CategoryId);
+            ViewBag.SubCategories = new SelectList(_db.SubCategories, "Id", "SubCategoryName", product.SubCategoryId);
+
             return View(product);
         }
+
+
 
         public IActionResult Delete(int id)
         {
@@ -120,13 +141,35 @@ namespace inventory_management_system.Controllers
 
             if (product == null)
             {
-                return NotFound();
+                TempData["Error"] = "Product not found!";
+                return RedirectToAction("Index");
             }
 
-            _db.Products.Remove(product);
-            _db.SaveChanges();
+            try
+            {
+                _db.Products.Remove(product);
+                _db.SaveChanges();
+                TempData["Success"] = $"Product '{product.ProductName}' deleted successfully!";
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error deleting product: " + ex.Message;
+            }
 
             return RedirectToAction("Index");
+        }
+
+
+
+
+        [HttpGet]
+        public JsonResult GetSubCategories(int categoryId)
+        {
+            var subCategories = _db.SubCategories
+                                .Where(s => s.CategoryId == categoryId)
+                                .Select(s => new { id = s.Id, name = s.SubCategoryName })
+                                .ToList();
+            return Json(subCategories);
         }
     }
 }

@@ -56,12 +56,8 @@
                             <!-- Category Dropdown -->
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <select id="CategoryId" class="form-select rounded-3">
+                                    <select name="CategoryId" class="form-select rounded-3" asp-items="ViewBag.Categories" id="CategoryId">
                                         <option value="">-- Select Category --</option>
-                                        @foreach (var cat in ViewBag.Categories)
-                                        {
-                                            <option value="@cat.Value">@cat.Text</option>
-                                        }
                                     </select>
                                     <label>Category</label>
                                 </div>
@@ -133,28 +129,19 @@
 
 @section Scripts {
     <script>
-        // Filter SubCategories based on selected Category
-        document.getElementById('CategoryId')?.addEventListener('change', function() {
-            var categoryId = this.value;
-            var subCategorySelect = document.getElementById('SubCategoryId');
-
-            if (subCategorySelect) {
-                // Clear current options
-                subCategorySelect.innerHTML = '<option value="">-- Select SubCategory --</option>';
-
-                if (categoryId) {
-                    fetch(`/Product/GetSubCategoriesByCategory?categoryId=${categoryId}`)
-                        .then(response => response.json())
-                        .then(data => {
-                            data.forEach(sub => {
-                                var option = document.createElement('option');
-                                option.value = sub.id;
-                                option.textContent = sub.name;
-                                subCategorySelect.appendChild(option);
-                            });
-                        });
-                }
-            }
+        $(document).ready(function() {
+            // AJAX to load subcategories when category changes
+            $('#CategoryId').change(function() {
+                var categoryId = $(this).val();
+                $.get('/Product/GetSubCategories', { categoryId: categoryId }, function(data) {
+                    var subSelect = $('#SubCategoryId');
+                    subSelect.empty();
+                    subSelect.append('<option value="">-- Select SubCategory --</option>');
+                    $.each(data, function(i, sub) {
+                        subSelect.append($('<option></option>').val(sub.id).text(sub.name));
+                    });
+                });
+            });
         });
     </script>
 }
