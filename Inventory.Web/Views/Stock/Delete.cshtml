@@ -1,0 +1,58 @@
+@model StockDto
+
+@{
+    ViewData["Title"] = "Delete Stock";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title text-danger">Delete Stock Record</h1>
+        <p class="page-subtitle">Confirm permanent removal of this stock entry</p>
+    </div>
+    <a asp-action="Index" class="btn btn-soft-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="surface-card p-4">
+            <div class="alert alert-warning rounded-3 small mb-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <strong>Warning:</strong> Deleting this stock record cannot be undone.
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Product Name</div>
+                        <div class="fw-semibold">@Model.ProductName</div>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Product Code</div>
+                        <div class="fw-semibold"><code>@Model.ProductCode</code></div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Current Quantity</div>
+                        <div class="fw-bold text-danger fs-5">@Model.Quantity units</div>
+                    </div>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-soft-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-danger rounded-3 px-4">
+                        <i class="bi bi-trash me-1"></i> Confirm Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

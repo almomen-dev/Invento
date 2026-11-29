@@ -1,0 +1,43 @@
+@model ProductCardViewModel
+
+@{
+    var isOutOfStock = Model.Product.CurrentStock == 0;
+    var isLowStock = Model.Product.CurrentStock > 0 && Model.Product.CurrentStock < 10;
+    var stockClass = isOutOfStock ? "stock-out" : (isLowStock ? "stock-low" : "stock-available");
+    var stockLabel = isOutOfStock ? "Out of stock" : (isLowStock ? "Low stock" : "In stock");
+}
+
+<article class="product-catalog-card">
+    <div class="product-card-top">
+        <span class="product-card-category"><i class="bi bi-grid-1x2" aria-hidden="true"></i>@Model.ContextLabel</span>
+        <span class="product-card-record">PRODUCT</span>
+    </div>
+
+    <h3 class="product-card-title">@Model.Product.ProductName</h3>
+
+    <div class="product-card-metadata">
+        <div class="product-card-code">
+            <i class="bi bi-upc-scan" aria-hidden="true"></i>
+            <span>SKU</span>
+            <code>@Model.Product.ProductCode</code>
+        </div>
+        <div class="product-card-subcategory">
+            <i class="bi bi-layers" aria-hidden="true"></i>
+            <span>@Model.Product.SubCategoryName</span>
+        </div>
+    </div>
+
+    <div class="product-card-footer">
+        <div class="product-stock-summary @stockClass">
+            <span class="product-stock-dot" aria-hidden="true"></span>
+            <span class="product-stock-label">@stockLabel</span>
+            <strong>@Model.Product.CurrentStock</strong>
+            <small>units</small>
+        </div>
+        <a asp-controller="Product" asp-action="Details" asp-route-id="@Model.Product.Id"
+           class="product-card-action" aria-label="View @Model.Product.ProductName details">
+            <span>View details</span>
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</article>

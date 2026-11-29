@@ -1,0 +1,137 @@
+@model LotDetailsPageDto
+
+@{
+    ViewData["Title"] = $"Lot #{Model.Lot.LotNumber}";
+    var badgeClass = Model.Lot.Status switch
+    {
+        "Active" => "badge-soft-success",
+        "Pending" => "badge-soft-warning",
+        "Rejected" => "badge-soft-danger",
+        _ => "badge-soft-slate"
+    };
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Lot #@Model.Lot.LotNumber</h1>
+        <p class="page-subtitle">Product batch details and approval audit trail</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-soft-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model.Lot.Id" class="btn btn-brand">
+            <i class="bi bi-pencil"></i> Edit Lot
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="surface-card p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Batch Summary</h5>
+                <span class="badge-soft @badgeClass">@Model.Lot.Status</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Product</div>
+                        <div class="fw-semibold">@Model.Lot.ProductName</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Entry Date</div>
+                        <div class="fw-semibold">@Model.Lot.EntryDate.ToString("MMM dd, yyyy")</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Quantity</div>
+                        <div class="fw-bold fs-5">@Model.Lot.Quantity</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Purchase Price</div>
+                        <div class="fw-bold fs-5">@Model.Lot.PurchasePrice.ToString("C")</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small">Unit Price</div>
+                        <div class="fw-bold fs-5">@Model.Lot.UnitPrice.ToString("C")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="surface-card p-4 h-100">
+            <h5 class="fw-bold mb-2">Workflow Actions</h5>
+            <p class="text-muted small mb-4">Approve to activate this batch or reject to revert its stock allocation.</p>
+
+            <div class="d-grid gap-2">
+                <form asp-action="Approve" asp-route-id="@Model.Lot.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-success w-100 rounded-3 py-2 fw-semibold">
+                        <i class="bi bi-check-circle me-1"></i> Approve Lot
+                    </button>
+                </form>
+
+                <form asp-action="Reject" asp-route-id="@Model.Lot.Id" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger w-100 rounded-3 py-2 fw-semibold">
+                        <i class="bi bi-x-circle me-1"></i> Reject Lot
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Approval History -->
+<div class="surface-card">
+    <div class="surface-card-header">
+        <h5 class="fw-bold mb-0">Approval History</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table modern-table align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Approver</th>
+                    <th>Entered By</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Approvals.Count == 0)
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">No approval events recorded yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model.Approvals)
+                    {
+                        <tr>
+                            <td>@item.ApprovalDate.ToString("MMM dd, yyyy hh:mm tt")</td>
+                            <td class="fw-semibold">@item.ApproverName</td>
+                            <td>@item.EnteredByName</td>
+                            <td>
+                                <span class="badge-soft @(item.Status == "Approved" ? "badge-soft-success" : "badge-soft-danger")">
+                                    @item.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

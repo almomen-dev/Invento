@@ -1,0 +1,114 @@
+@model List<StockDto>
+
+@{
+    ViewData["Title"] = "Stock Control";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Stock Control</h1>
+        <p class="page-subtitle">Monitor and adjust real-time inventory quantities across all products</p>
+    </div>
+    <a asp-action="Create" class="btn btn-brand">
+        <i class="bi bi-plus-lg"></i> Add Stock
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Tracked Products</div>
+                <div class="kpi-value">@Model.Count</div>
+            </div>
+            <div class="kpi-icon-box kpi-indigo"><i class="bi bi-box-seam"></i></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Total Stock Units</div>
+                <div class="kpi-value">@Model.Sum(s => s.Quantity)</div>
+            </div>
+            <div class="kpi-icon-box kpi-emerald"><i class="bi bi-clipboard-check"></i></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Out of Stock</div>
+                <div class="kpi-value text-danger">@Model.Count(s => s.Quantity == 0)</div>
+            </div>
+            <div class="kpi-icon-box kpi-rose"><i class="bi bi-exclamation-octagon"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <h5 class="fw-bold mb-0">Current Stock Levels</h5>
+        <div class="search-input-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="stockSearch" class="form-control" placeholder="Search products..." />
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table modern-table align-middle" id="stockTable">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Product Code</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var badgeClass = item.Quantity == 0
+                        ? "badge-soft-danger"
+                        : (item.Quantity < 10 ? "badge-soft-warning" : "badge-soft-success");
+                    var statusText = item.Quantity == 0
+                        ? "Out of Stock"
+                        : (item.Quantity < 10 ? "Low Stock" : "In Stock");
+
+                    <tr>
+                        <td class="fw-semibold">@item.ProductName</td>
+                        <td><code>@item.ProductCode</code></td>
+                        <td><span class="badge-soft badge-soft-indigo">@item.CategoryName</span></td>
+                        <td class="fw-bold">@item.Quantity</td>
+                        <td><span class="badge-soft @badgeClass">@statusText</span></td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="action-icon-btn" title="Update quantity">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="History" asp-route-productId="@item.ProductId" class="action-icon-btn" title="Stock history">
+                                    <i class="bi bi-clock-history"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="action-icon-btn danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('stockSearch')?.addEventListener('input', function () {
+            const term = this.value.toLowerCase();
+            document.querySelectorAll('#stockTable tbody tr').forEach(function (row) {
+                const name = row.cells[0].innerText.toLowerCase();
+                const code = row.cells[1].innerText.toLowerCase();
+                row.style.display = (name.includes(term) || code.includes(term)) ? '' : 'none';
+            });
+        });
+    </script>
+}

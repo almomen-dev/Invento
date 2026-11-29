@@ -1,0 +1,51 @@
+@model SubCategoryFormDto
+
+@{
+    ViewData["Title"] = "Create SubCategory";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Create SubCategory</h1>
+        <p class="page-subtitle">Add a new subcategory under a parent category</p>
+    </div>
+    <a asp-action="Index" class="btn btn-soft-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="surface-card p-4">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label fw-semibold small text-secondary"></label>
+                    <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                        <option value="">-- Select Category --</option>
+                    </select>
+                    <span asp-validation-for="CategoryId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="SubCategoryName" class="form-label fw-semibold small text-secondary"></label>
+                    <input asp-for="SubCategoryName" class="form-control" placeholder="e.g. Laptops & Ultrabooks" />
+                    <span asp-validation-for="SubCategoryName" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-soft-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-brand">
+                        <i class="bi bi-check-lg"></i> Create SubCategory
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

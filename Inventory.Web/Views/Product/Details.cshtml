@@ -1,0 +1,79 @@
+@model ProductDto
+
+@{
+    ViewData["Title"] = Model.ProductName;
+    var stockBadge = Model.CurrentStock == 0
+        ? "badge-soft-danger"
+        : (Model.CurrentStock < 10 ? "badge-soft-warning" : "badge-soft-success");
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">@Model.ProductName</h1>
+        <p class="page-subtitle"><i class="bi bi-upc-scan me-1"></i>Code: @Model.ProductCode</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-action="Index" class="btn btn-soft-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back
+        </a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-brand">
+            <i class="bi bi-pencil"></i> Edit Product
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="surface-card p-4 text-center h-100 d-flex flex-column justify-content-center align-items-center">
+            <div class="kpi-icon-box kpi-indigo mb-3" style="width: 84px; height: 84px; font-size: 36px; border-radius: 20px;">
+                <i class="bi bi-box-seam"></i>
+            </div>
+            <h5 class="fw-bold mb-1">@Model.ProductName</h5>
+            <span class="badge-soft @stockBadge mt-2">@Model.CurrentStock units available</span>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="surface-card p-4 h-100">
+            <h5 class="fw-bold mb-4">Product Overview</h5>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">Product Code</div>
+                        <div class="fw-semibold"><code>@Model.ProductCode</code></div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">Category</div>
+                        <div class="fw-semibold">@Model.CategoryName</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">SubCategory</div>
+                        <div class="fw-semibold">@Model.SubCategoryName</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">Current Stock</div>
+                        <div class="fw-semibold">@Model.CurrentStock units</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">Created At</div>
+                        <div class="fw-semibold">@Model.CreateAt.ToString("MMM dd, yyyy")</div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="p-3 bg-light rounded-3">
+                        <div class="text-muted small text-uppercase mb-1">Last Updated</div>
+                        <div class="fw-semibold">@Model.UpdateAt.ToString("MMM dd, yyyy")</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

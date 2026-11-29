@@ -1,0 +1,41 @@
+@model List<StockDto>
+
+@{
+    ViewData["Title"] = "Stock History";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Stock History &mdash; @ViewBag.ProductName</h1>
+        <p class="page-subtitle">Recorded stock state and last updated timestamps</p>
+    </div>
+    <a asp-action="Index" class="btn btn-soft-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back to Stock
+    </a>
+</div>
+
+<div class="surface-card">
+    <div class="table-responsive">
+        <table class="table modern-table align-middle">
+            <thead>
+                <tr>
+                    <th>Product Name</th>
+                    <th>Product Code</th>
+                    <th>Quantity</th>
+                    <th>Last Updated</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.ProductName</td>
+                        <td><code>@item.ProductCode</code></td>
+                        <td class="fw-bold">@item.Quantity</td>
+                        <td class="text-muted">@item.UpdateAt.ToString("MMM dd, yyyy hh:mm tt")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+@model ProfileDto
+@{
+    ViewData["Title"] = "Account Security";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Account Security</h1>
+        <p class="page-subtitle">Review your signed-in identity and update your password</p>
+    </div>
+    <a asp-controller="Customer" asp-action="Profile" class="btn btn-soft-secondary">
+        <i class="bi bi-person me-1"></i> Employee Profile
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="surface-card">
+            <div class="surface-card-header">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="kpi-icon-box kpi-indigo fw-bold fs-5">
+                        @(string.IsNullOrWhiteSpace(Model.Username) ? "U" : Model.Username[..1].ToUpperInvariant())
+                    </div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">@Model.Username</h5>
+                        <span class="text-muted small">@Model.Email</span>
+                    </div>
+                </div>
+                <span class="badge-soft badge-soft-indigo">
+                    <i class="bi bi-shield-check"></i> @Model.Role
+                </span>
+            </div>
+
+            <div class="p-4">
+                @if (TempData["ProfileSuccess"] is string message)
+                {
+                    <div class="alert alert-success rounded-3">@message</div>
+                }
+
+                <form asp-action="Profile" asp-controller="Account" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="Username"></label>
+                            <input class="form-control bg-light" value="@Model.Username" readonly disabled />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="Role"></label>
+                            <input class="form-control bg-light" value="@Model.Role" readonly disabled />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="Email"></label>
+                            <input class="form-control bg-light" value="@Model.Email" readonly disabled />
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="CurrentPassword">Current Password</label>
+                            <input asp-for="CurrentPassword" class="form-control" type="password" placeholder="Enter current password" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="NewPassword">New Password</label>
+                            <input asp-for="NewPassword" class="form-control" type="password" placeholder="Enter new password" />
+                            <span asp-validation-for="NewPassword" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary" asp-for="ConfirmPassword">Confirm New Password</label>
+                            <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Confirm new password" />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12 d-flex justify-content-end pt-2">
+                            <button type="submit" class="btn btn-brand">
+                                <i class="bi bi-key"></i> Update Password
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

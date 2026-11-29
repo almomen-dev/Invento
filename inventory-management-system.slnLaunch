@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Run Web (API background)",
+    "Projects": [
+      {
+        "Path": "Inventory.API\\Inventory.API.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "Inventory.Web\\Inventory.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

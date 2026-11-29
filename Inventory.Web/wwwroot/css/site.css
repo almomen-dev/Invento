@@ -1,0 +1,26 @@
+/* Global DataTables & Validation Overrides */
+.dataTables_wrapper .dataTables_filter input {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 7px 12px;
+    margin-left: 8px;
+    font-size: 13.5px;
+}
+
+.dataTables_wrapper .dataTables_length select {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    padding: 5px 10px;
+}
+
+.dataTables_wrapper .dataTables_info,
+.dataTables_wrapper .dataTables_paginate {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dataTables_length {
+    padding: 14px 18px 8px;
+}

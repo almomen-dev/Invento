@@ -1,0 +1,58 @@
+@model CategoryFormDto
+
+@{
+    ViewData["Title"] = "Edit Category";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Edit Category</h1>
+        <p class="page-subtitle">Update category name and description</p>
+    </div>
+    <a asp-action="Index" class="btn btn-soft-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="surface-card">
+            <div class="surface-card-header">
+                <h5 class="fw-bold mb-0"><i class="bi bi-pencil-square text-primary me-2"></i>Category Details</h5>
+                <span class="badge-soft badge-soft-slate">ID #@Model.Id</span>
+            </div>
+            <div class="p-4">
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="CreateAt" />
+                    <input type="hidden" asp-for="CreatedBy" />
+
+                    <div class="mb-3">
+                        <label asp-for="CategoryName" class="form-label fw-semibold small text-secondary"></label>
+                        <input asp-for="CategoryName" class="form-control" />
+                        <span asp-validation-for="CategoryName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="CategoryDescription" class="form-label fw-semibold small text-secondary"></label>
+                        <textarea asp-for="CategoryDescription" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="CategoryDescription" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                        <a asp-action="Index" class="btn btn-soft-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-brand">
+                            <i class="bi bi-save"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

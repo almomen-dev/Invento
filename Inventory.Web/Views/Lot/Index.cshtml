@@ -1,0 +1,117 @@
+@model List<LotDto>
+
+@{
+    ViewData["Title"] = "Lot Batches";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Lot Batches</h1>
+        <p class="page-subtitle">Manage incoming product batches, unit costs, and approval statuses</p>
+    </div>
+    <a asp-action="Create" class="btn btn-brand">
+        <i class="bi bi-plus-lg"></i> Create New Lot
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Total Lots</div>
+                <div class="kpi-value">@Model.Count</div>
+            </div>
+            <div class="kpi-icon-box kpi-indigo"><i class="bi bi-layers"></i></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Active Lots</div>
+                <div class="kpi-value text-success">@Model.Count(l => l.Status == "Active")</div>
+            </div>
+            <div class="kpi-icon-box kpi-emerald"><i class="bi bi-check-circle"></i></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Pending Approval</div>
+                <div class="kpi-value text-warning">@Model.Count(l => l.Status == "Pending")</div>
+            </div>
+            <div class="kpi-icon-box kpi-amber"><i class="bi bi-hourglass-split"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <h5 class="fw-bold mb-0">All Lot Batches</h5>
+        <div class="search-input-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="lotSearch" class="form-control" placeholder="Search lot number or product..." />
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table modern-table align-middle" id="lotTable">
+            <thead>
+                <tr>
+                    <th>Lot #</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Entry Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var badgeClass = item.Status switch
+                    {
+                        "Active" => "badge-soft-success",
+                        "Pending" => "badge-soft-warning",
+                        "Rejected" => "badge-soft-danger",
+                        _ => "badge-soft-slate"
+                    };
+
+                    <tr>
+                        <td class="fw-bold">#@item.LotNumber</td>
+                        <td class="fw-semibold">@item.ProductName</td>
+                        <td>@item.Quantity units</td>
+                        <td>@item.UnitPrice.ToString("C")</td>
+                        <td class="text-muted">@item.EntryDate.ToString("MMM dd, yyyy")</td>
+                        <td><span class="badge-soft @badgeClass">@item.Status</span></td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="action-icon-btn" title="Details & Approval">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="action-icon-btn" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="action-icon-btn danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('lotSearch')?.addEventListener('input', function () {
+            const term = this.value.toLowerCase();
+            document.querySelectorAll('#lotTable tbody tr').forEach(function (row) {
+                const lot = row.cells[0].innerText.toLowerCase();
+                const prod = row.cells[1].innerText.toLowerCase();
+                row.style.display = (lot.includes(term) || prod.includes(term)) ? '' : 'none';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,84 @@
+@model List<CategoryDto>
+
+@{
+    ViewData["Title"] = "Categories";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Product Categories</h1>
+        <p class="page-subtitle">Organize your product catalog into clean top-level groups</p>
+    </div>
+    <a asp-action="Create" class="btn btn-brand">
+        <i class="bi bi-plus-lg"></i> Create Category
+    </a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="kpi-card d-flex justify-content-between align-items-center">
+            <div>
+                <div class="kpi-label">Total Categories</div>
+                <div class="kpi-value">@Model.Count</div>
+            </div>
+            <div class="kpi-icon-box kpi-indigo"><i class="bi bi-tags"></i></div>
+        </div>
+    </div>
+</div>
+
+<div class="surface-card">
+    <div class="surface-card-header">
+        <h5 class="fw-bold mb-0">All Categories</h5>
+        <div class="search-input-wrap">
+            <i class="bi bi-search"></i>
+            <input type="text" id="categorySearch" class="form-control" placeholder="Search categories..." />
+        </div>
+    </div>
+    <div class="table-responsive">
+        <table class="table modern-table align-middle" id="categoryTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-muted">#@item.Id</td>
+                        <td class="fw-semibold">@item.CategoryName</td>
+                        <td class="text-secondary">@(string.IsNullOrWhiteSpace(item.CategoryDescription) ? "-" : item.CategoryDescription)</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-1">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="action-icon-btn" title="View products">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="action-icon-btn" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <button type="button" class="action-icon-btn danger" title="Delete"
+                                        onclick="confirmDeleteUrl('@Url.Action("Delete", "ProductCategory", new { id = item.Id })', '@item.CategoryName.Replace("'", "\\'")')">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('categorySearch')?.addEventListener('input', function () {
+            const term = this.value.toLowerCase();
+            document.querySelectorAll('#categoryTable tbody tr').forEach(function (row) {
+                row.style.display = row.cells[1].innerText.toLowerCase().includes(term) ? '' : 'none';
+            });
+        });
+    </script>
+}

@@ -1,0 +1,51 @@
+@model StockFormDto
+
+@{
+    ViewData["Title"] = "Add Stock";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Add Stock</h1>
+        <p class="page-subtitle">Replenish inventory quantity for a selected product</p>
+    </div>
+    <a asp-action="Index" class="btn btn-soft-secondary">
+        <i class="bi bi-arrow-left me-1"></i> Back
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="surface-card p-4">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="ProductId" class="form-label fw-semibold small text-secondary"></label>
+                    <select asp-for="ProductId" class="form-select" asp-items="ViewBag.Products">
+                        <option value="">-- Select Product --</option>
+                    </select>
+                    <span asp-validation-for="ProductId" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Quantity" class="form-label fw-semibold small text-secondary">Quantity to Add</label>
+                    <input asp-for="Quantity" class="form-control" type="number" min="1" />
+                    <span asp-validation-for="Quantity" class="text-danger small"></span>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a asp-action="Index" class="btn btn-soft-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-brand">
+                        <i class="bi bi-save"></i> Save Stock
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

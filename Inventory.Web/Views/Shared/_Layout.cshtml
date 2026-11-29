@@ -1,0 +1,195 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Dashboard";
+    var isAccountPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(currentAction, "Login", StringComparison.OrdinalIgnoreCase);
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var displayName = User.Identity?.Name ?? "User";
+    var userRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "Employee";
+    var avatarInitial = string.IsNullOrWhiteSpace(displayName) ? "U" : displayName[..1].ToUpperInvariant();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle - INVENTA</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app-layout.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="@(isAccountPage ? "auth-layout" : "app-layout")">
+    @if (isAccountPage)
+    {
+        <main class="auth-main">
+            @RenderBody()
+        </main>
+    }
+    else
+    {
+        <!-- Top Navigation Bar -->
+        <nav class="app-navbar">
+            <a asp-controller="Home" asp-action="Index" class="brand">
+                <span class="brand-logo-box">
+                    <img src="/uploads/profiles/inventory.png" alt="INVENTA Logo" />
+                </span>
+                <span>INVENTA</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a asp-controller="Home" asp-action="Index" class="@(string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Overview</a></li>
+                <li><a asp-controller="Dashboard" asp-action="Index" class="@(string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Analytics</a></li>
+                <li><a asp-controller="Product" asp-action="Index" class="@(string.Equals(currentController, "Product", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Products</a></li>
+                <li><a asp-controller="Stock" asp-action="Index" class="@(string.Equals(currentController, "Stock", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Stock</a></li>
+                <li><a asp-controller="Lot" asp-action="Index" class="@(string.Equals(currentController, "Lot", StringComparison.OrdinalIgnoreCase) ? "active" : "")">Lots</a></li>
+            </ul>
+
+            <div class="spacer"></div>
+
+            <a asp-controller="Stock" asp-action="Index" class="nav-icon-btn" title="Stock Alerts">
+                <i class="bi bi-bell"></i>
+                <span class="nav-dot"></span>
+            </a>
+
+            <div class="dropdown">
+                <button class="user-menu-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <img src="/uploads/profiles/momen.png" alt="Profile" class="user-avatar-img" />
+                    <span class="user-menu-label d-none d-md-flex"><strong>@displayName</strong><small>@userRole</small></span>
+                    <i class="bi bi-chevron-down text-muted small"></i>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end app-user-menu">
+                    <li class="px-3 py-2 border-bottom mb-1">
+                        <div class="fw-semibold text-dark small">@displayName</div>
+                        <div class="text-muted" style="font-size: 11px;">@userRole</div>
+                    </li>
+                    @if (isAuthenticated)
+                    {
+                        <li><a class="dropdown-item" asp-controller="Customer" asp-action="Profile"><i class="bi bi-person me-2 text-primary"></i>My Profile</a></li>
+                        <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="bi bi-shield-lock me-2 text-primary"></i>Account Security</a></li>
+                    }
+                    <li><a class="dropdown-item" asp-controller="Home" asp-action="Privacy"><i class="bi bi-file-earmark-text me-2 text-muted"></i>Privacy Policy</a></li>
+                    <li><hr class="dropdown-divider my-1" /></li>
+                    @if (isAuthenticated)
+                    {
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i>Sign out
+                                </button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li><a class="dropdown-item" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right me-2"></i>Sign in</a></li>
+                    }
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="sidebarMenu">
+            <div class="sidebar-toggle-bar">
+                <span class="sidebar-toggle-label">Navigation</span>
+                <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" type="button">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <span class="sidebar-section-label">Overview</span>
+                <a asp-controller="Home" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Home", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-house-door"></i><span>Home</span>
+                </a>
+                @if (User.IsInRole("System Administrator"))
+                {
+                    <a asp-controller="Dashboard" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                        <i class="bi bi-speedometer2"></i><span>Admin Dashboard</span>
+                    </a>
+                }
+
+                <span class="sidebar-section-label">Catalog</span>
+                <a asp-controller="Product" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Product", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-box-seam"></i><span>Products</span>
+                </a>
+                <a asp-controller="ProductCategory" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "ProductCategory", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-tags"></i><span>Categories</span>
+                </a>
+                <a asp-controller="SubCategory" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "SubCategory", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-diagram-3"></i><span>Sub Categories</span>
+                </a>
+
+                <span class="sidebar-section-label">Operations</span>
+                <a asp-controller="Stock" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Stock", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-clipboard-data"></i><span>Stock Control</span>
+                </a>
+                <a asp-controller="Lot" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Lot", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                    <i class="bi bi-layers"></i><span>Lot Batches</span>
+                </a>
+                @if (User.IsInRole("System Administrator"))
+                {
+                    <a asp-controller="Customer" asp-action="Index" class="sidebar-link @(string.Equals(currentController, "Customer", StringComparison.OrdinalIgnoreCase) ? "active" : "")">
+                        <i class="bi bi-people"></i><span>Team Directory</span>
+                    </a>
+                }
+            </div>
+
+            <div class="sidebar-footer">
+                <a asp-controller="Customer" asp-action="Profile" class="sidebar-profile">
+                    <img src="/uploads/profiles/momen.png" alt="Profile" />
+                    <div class="sidebar-profile-info">
+                        <div class="sidebar-profile-name">@displayName</div>
+                    <div class="sidebar-profile-role">@userRole</div>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="app-main" id="mainContent">
+            @RenderBody()
+        </main>
+
+        <footer class="app-footer" id="footerContent">
+            <span>&copy; @DateTime.Now.Year <strong>INVENTA</strong> &mdash; Clean Architecture Inventory System</span>
+            <span><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></span>
+        </footer>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/app-layout.js" asp-append-version="true"></script>
+
+    @if (TempData["Success"] is string successToast)
+    {
+        <script>
+            toastr.options = { positionClass: "toast-top-right", timeOut: 3200, progressBar: true };
+            toastr.success(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(successToast)));
+        </script>
+    }
+    @if (TempData["Error"] is string errorToast)
+    {
+        <script>
+            toastr.options = { positionClass: "toast-top-right", timeOut: 4000, progressBar: true };
+            toastr.error(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(errorToast)));
+        </script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

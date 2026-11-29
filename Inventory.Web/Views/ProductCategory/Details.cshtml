@@ -1,0 +1,43 @@
+@model CategoryDetailsDto
+
+@{
+    ViewData["Title"] = Model.Category.CategoryName;
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">@Model.Category.CategoryName</h1>
+        <p class="page-subtitle">@(Model.Category.CategoryDescription ?? "Browse products belonging to this category")</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-soft-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Back to Overview
+        </a>
+        <a asp-controller="Product" asp-action="Create" class="btn btn-brand">
+            <i class="bi bi-plus-lg"></i> Add Product
+        </a>
+    </div>
+</div>
+
+@if (Model.Products.Count == 0)
+{
+    <div class="surface-card p-5 text-center">
+        <div class="kpi-icon-box kpi-indigo mx-auto mb-3"><i class="bi bi-box-seam"></i></div>
+        <h5 class="fw-bold mb-1">No products found in this category</h5>
+        <p class="text-muted small mb-3">Create a product under this category to see it listed here.</p>
+        <a asp-controller="Product" asp-action="Create" class="btn btn-brand">Add Product</a>
+    </div>
+}
+else
+{
+    <div class="product-card-grid">
+        @foreach (var product in Model.Products)
+        {
+            @await Html.PartialAsync("_ProductCard", new ProductCardViewModel
+            {
+                Product = product,
+                ContextLabel = product.SubCategoryName
+            })
+        }
+    </div>
+}

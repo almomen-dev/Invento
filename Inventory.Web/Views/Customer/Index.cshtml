@@ -1,0 +1,55 @@
+@model List<EmployeeProfileDto>
+@{
+    ViewData["Title"] = "Team Directory";
+}
+
+<div class="page-header-bar">
+    <div>
+        <h1 class="page-title">Team &amp; Contacts Directory</h1>
+        <p class="page-subtitle">View active employees and staff members in the inventory workspace</p>
+    </div>
+    <a asp-action="Profile" class="btn btn-brand">
+        <i class="bi bi-person-circle"></i> My Profile
+    </a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="surface-card p-5 text-center">
+        <div class="kpi-icon-box kpi-indigo mx-auto mb-3"><i class="bi bi-people"></i></div>
+        <h5 class="fw-bold mb-1">No employee records found yet</h5>
+        <p class="text-muted small mb-3">Open your personal profile to view or update your avatar and details.</p>
+        <a asp-action="Profile" class="btn btn-brand">Go to My Profile</a>
+    </div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var emp in Model)
+        {
+            <div class="col-xl-4 col-md-6">
+                <div class="kpi-card">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="kpi-icon-box kpi-indigo fw-bold">
+                                @(string.IsNullOrWhiteSpace(emp.FullName) ? "E" : emp.FullName[..1].ToUpperInvariant())
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">@emp.FullName</h5>
+                                <small class="text-muted">@emp.DepartmentName</small>
+                            </div>
+                        </div>
+                        <span class="badge-soft @(emp.IsActive ? "badge-soft-success" : "badge-soft-slate")">
+                            @(emp.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </div>
+                    <div class="small text-secondary d-flex flex-column gap-1">
+                        <div><i class="bi bi-envelope me-2 text-muted"></i>@emp.Email</div>
+                        <div><i class="bi bi-telephone me-2 text-muted"></i>@emp.PhoneNumber</div>
+                        <div><i class="bi bi-geo-alt me-2 text-muted"></i>@emp.Address</div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

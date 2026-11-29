@@ -1,0 +1,125 @@
+@inject IWebHostEnvironment HostEnvironment
+
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="container" style="max-width: 980px;">
+    <div class="surface-card border-0 shadow-lg overflow-hidden" style="border-radius: 24px;">
+        <div class="row g-0">
+            <!-- Brand Showcase Left Panel -->
+            <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-between p-5 text-white"
+                 style="background: linear-gradient(155deg, #0f172a 0%, #312e81 55%, #4f46e5 100%);">
+                <div>
+                    <div class="d-flex align-items-center gap-2 mb-4">
+                        <span class="brand-logo-box" style="width: 40px; height: 40px;">
+                            <img src="/uploads/profiles/inventory.png" alt="INVENTA Logo" />
+                        </span>
+                        <span class="fs-4 fw-bold font-display">INVENTA</span>
+                    </div>
+                    <h2 class="fw-bold mb-3" style="line-height: 1.25;">Modern Inventory &amp; Stock Control</h2>
+                    <p class="opacity-75 mb-4">
+                        Track products, monitor real-time warehouse stock, and manage lot approvals from one unified workspace.
+                    </p>
+                </div>
+
+                <div class="d-flex flex-column gap-3 small opacity-90">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="rounded-circle bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </span>
+                        <span>Real-time analytics &amp; low-stock alerts</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="rounded-circle bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                            <i class="bi bi-layers"></i>
+                        </span>
+                        <span>Batch &amp; lot approval audit trails</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="rounded-circle bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                            <i class="bi bi-shield-check"></i>
+                        </span>
+                        <span>Clean Architecture &amp; role-ready security</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Right Panel -->
+            <div class="col-lg-7 bg-white p-4 p-md-5">
+                <div class="mb-4">
+                    <h3 class="fw-bold mb-1">Welcome back</h3>
+                    <p class="text-muted small mb-0">Sign in to access your inventory workspace</p>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger rounded-3 py-2 small"></div>
+                }
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="login-pane" role="tabpanel">
+                        <form asp-controller="Account" asp-action="Login" method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small text-secondary">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 rounded-start-3">
+                                        <i class="bi bi-envelope text-muted"></i>
+                                    </span>
+                                    <input type="email" name="email" class="form-control border-start-0 rounded-end-3" placeholder="admin@inventa.local" required />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold small text-secondary">Password</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 rounded-start-3">
+                                        <i class="bi bi-lock text-muted"></i>
+                                    </span>
+                                    <input type="password" name="password" id="loginPassword" class="form-control border-start-0 border-end-0" placeholder="Enter your password" required />
+                                    <button type="button" class="input-group-text bg-light border-start-0 rounded-end-3 toggle-pwd" data-target="loginPassword">
+                                        <i class="bi bi-eye text-muted"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe" />
+                                    <label class="form-check-label small text-secondary" for="rememberMe">Remember me</label>
+                                </div>
+                                @if (HostEnvironment.IsDevelopment())
+                                {
+                                    <span class="small text-muted text-end">Dev admin: admin@inventa.local / Admin123!ChangeMe</span>
+                                }
+                                else
+                                {
+                                    <span class="small text-muted">Use an account provided by your administrator</span>
+                                }
+                            </div>
+
+                            <button type="submit" class="btn btn-brand w-100 justify-content-center py-2.5">
+                                <i class="bi bi-box-arrow-in-right"></i> Sign In
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.toggle-pwd').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const input = document.getElementById(btn.dataset.target);
+                if (!input) return;
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                btn.innerHTML = isPassword ? '<i class="bi bi-eye-slash text-muted"></i>' : '<i class="bi bi-eye text-muted"></i>';
+            });
+        });
+    </script>
+}
